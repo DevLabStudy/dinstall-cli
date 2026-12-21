@@ -23,6 +23,7 @@ except (ImportError, ValueError) as error:
         "sudo dnf install python3-gobject gtk3."
     ) from error
 
+from dinstall import VERSION
 from package_manager import InstallReport, PackageManager
 from system_integration import request as request_system_action
 from updater import check_for_update, perform_update
@@ -547,7 +548,7 @@ class DInstallWindow(Gtk.Window):
         self.log_view.scroll_to_mark(mark, 0.0, True, 0.0, 1.0)
 
     def _check_updates_bg(self) -> None:
-        current_version = str(self.system.get("version") or "2.1.0")
+        current_version = VERSION
         info = check_for_update(current_version, force=False)
         if info and info.update_available:
             GLib.idle_add(self._show_update_banner, info)

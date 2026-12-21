@@ -5,11 +5,14 @@ systemowymi menedżerami APT, DNF, YUM, Pacman i Zypper. W środowisku graficzny
 uruchamia nowoczesny interfejs GTK 3; w terminalu zachowuje dotychczasowe TUI
 i polecenia CLI. Strona projektu: <https://dinstall.devlabstudy.ovh/>.
 
-## Wydanie v2.1.0
+## Wydanie v2.1.2
 
-Wersja 2.1.0 wprowadza pełny system automatycznych aktualizacji (`updater.py`) dla paczek `.deb` i `AppImage` (weryfikacja `SHA256`, cache 6h, flagi CLI `--check-update` i `--update` oraz baner aktualizacji w GUI GTK 3). Wydanie publikuje trzy pliki: `dinstall-x86_64.AppImage`, `dinstall_amd64.deb` oraz `SHA256SUMS.txt`. Szczegóły i najnowsze pobrania: <https://dinstall.devlabstudy.ovh/>.
+Wersja 2.1.2 dopracowuje pakiet RPM oraz jego instalację i usuwanie przez DNF.
+Workflow wydania przygotowuje `.rpm`, `.deb`, AppImage i `SHA256SUMS.txt`.
+Samoaktualizacja aplikacji obsługuje `.deb` i AppImage; pakiet RPM aktualizuje
+się przez DNF albo instalując nowszy plik RPM.
 
-1. AppImage: pobierz z [GitHub Releases](https://github.com/DevLabStudy/dinstall/releases/tag/v2.1.0),
+1. AppImage: pobierz z [GitHub Releases](https://github.com/DevLabStudy/dinstall/releases),
    uruchom `chmod +x dinstall-x86_64.AppImage`, a następnie kliknij plik.
    Kreator umożliwia integrację z menu lub pojedyncze uruchomienie portable.
    Tryb portable możesz też wymusić flagą `--portable`; dane trafiają obok
@@ -22,11 +25,12 @@ Wersja 2.1.0 wprowadza pełny system automatycznych aktualizacji (`updater.py`) 
 
 Sumy plików wydania sprawdzisz przez `sha256sum -c SHA256SUMS.txt`. Wydanie
 można odtworzyć z repozytorium poleceniami `./packaging/build-deb.sh` i
-`./scripts/build-appimage.sh`; tag `v2.0.6` uruchamia oba buildy i publikację
-na GitHub Releases.
+`./scripts/build-appimage.sh` i `./packaging/rpm/build-rpm.sh`; wypchnięcie
+taga `v*` uruchamia buildy i publikację na GitHub Releases.
 
 ## Historia wersji (Changelog)
 
+- **v2.1.2** (2026-12-21): Pakiet RPM z obsługą DNF, kompletne zależności GUI oraz poprawka brakującego modułu aktualizacji w pakietach `.deb` i AppImage.
 - **v2.1.0** (2026-12-13): System automatycznych aktualizacji (Self-Update) w CLI (`--check-update`, `--update`) i GUI (baner powiadomień, „Co nowego?”, „Aktualizuj teraz”) z weryfikacją SHA256.
 - **v2.0.6** (2026-12-13): Nowoczesny ciemny motyw GTK 3 (`#090d16` / `#131c2e` / `#4ade80`), naprawa wyszukiwarki GUI (katalog, bundle, asynchroniczne `apt-cache search`), ikona czyszczenia pola oraz badge `APT` / `BUNDLE` / `ZAINSTALOWANO`.
 - **v2.0.5** (2026-12-13): Poprawka inicjalizacji i odstępów `Gtk.ListBox` w GTK 3 oraz headless test startu GUI.
@@ -155,17 +159,33 @@ Debian:
 ./packaging/build-deb.sh
 ```
 
-Fedora i kompatybilne dystrybucje RPM:
+Fedora, Nobara oraz Rocky Linux, AlmaLinux i CentOS Stream (wersje 9+
+z Pythonem 3.9 lub nowszym):
 
 ```bash
+sudo dnf install rpm-build desktop-file-utils python3 tar gzip
 ./packaging/rpm/build-rpm.sh
-sudo dnf install ./dist/dinstall-2.1.1-1.fc*.noarch.rpm
+cd dist
+sudo dnf install ./dinstall-2.1.2-*.noarch.rpm
 ```
 
-RPM jest pakietem `noarch`; interfejs GTK wymaga `python3-gobject`, GTK 3
-(`gtk3`) i PolicyKit. Samo przygotowanie nie zastępuje testu instalacji na
-Fedora. Przy uruchomieniu GUI ze źródeł na Debianie/Ubuntu brak GTK 3 jest
-naprawiany poleceniem `sudo apt install python3-gi gir1.2-gtk-3.0`.
+Alternatywnie, ze skomitowanych źródeł można wykonać build bezpośrednio przez
+`rpmbuild`:
+
+```bash
+mkdir -p ~/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
+git archive --format=tar.gz --prefix=dinstall-2.1.2/ HEAD > ~/rpmbuild/SOURCES/dinstall-2.1.2.tar.gz
+rpmbuild -ba packaging/rpm/dinstall.spec
+sudo dnf install ~/rpmbuild/RPMS/noarch/dinstall-2.1.2-*.noarch.rpm
+```
+
+RPM jest pakietem `noarch`; DNF rozwiązuje zależności Pythona, GTK 3 i
+PolicyKit. Usuń go przez `sudo dnf remove dinstall` i aktualizuj instalując
+nowszy RPM lub przez `sudo dnf upgrade dinstall`, jeśli skonfigurowano
+repozytorium z pakietem. RPM zarządza plikami
+samodzielnie — dodatkowe skrypty `%post` i `%postun` nie są potrzebne.
+Pakiet buduj na docelowej dystrybucji lub jej zgodnej wersji; Fedora i
+pochodne RHEL mogą mieć różne wersje zależności i sufiksy pakietu.
 
 AppImage x86_64 (na Debianie/Ubuntu z GTK 3, PyGObject, `curl` i `python3`):
 
@@ -175,16 +195,17 @@ AppImage x86_64 (na Debianie/Ubuntu z GTK 3, PyGObject, `curl` i `python3`):
 
 Skrypt pobiera do cache `linuxdeploy`, wtyczkę GTK i `appimagetool`, a następnie
 tworzy samodzielny obraz oraz plik `dinstall-x86_64.AppImage.sha256`.
-GitHub Actions buduje obie paczki po wypchnięciu taga `v*`. Workflow można też
-uruchomić ręcznie, podając istniejący tag; release zawiera `.deb`, AppImage
-i `SHA256SUMS.txt`.
+GitHub Actions buduje wszystkie trzy formaty po wypchnięciu taga `v*`.
+Workflow można też uruchomić ręcznie, podając istniejący tag; release zawiera
+`.deb`, AppImage, RPM z Fedory oraz `SHA256SUMS.txt`.
 
 Artefakty pojawią się w `dist/`:
 
-- `dinstall_2.0.6_all.deb` — wersjonowany pakiet,
+- `dinstall_2.1.2_all.deb` — wersjonowany pakiet,
 - `dinstall_amd64.deb` — paczka dla użytkowników Debiana/Ubuntu,
 - `dinstall_latest_all.deb` — zgodna wstecz nazwa dla instalatora,
 - `dinstall-x86_64.AppImage` i `dinstall-x86_64.AppImage.sha256`.
+- `dinstall-2.1.2-*.noarch.rpm` — pakiet RPM zbudowany na danej dystrybucji.
 
 Pakiet `.deb` dołącza moduł GTK, kreator, katalog aplikacji, ikonę SVG oraz
 zależności GUI. Plik `packaging/dinstall.desktop` uruchamia `dinstall --gui`

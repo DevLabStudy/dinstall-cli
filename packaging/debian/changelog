@@ -1,3 +1,9 @@
+dinstall (2.1.2-1) unstable; urgency=medium
+
+  * Complete RPM packaging and include the updater in release packages.
+
+ -- DevLabStudy <devlabstudy@devlabstudy.ovh>  Mon, 21 Dec 2026 11:11:00 +0000
+
 dinstall (2.1.1-1) unstable; urgency=medium
 
   * Fix GTK 3 CSS dark background for scrolledwindow/viewport/list/stack/buttons and text contrast on installed packages.

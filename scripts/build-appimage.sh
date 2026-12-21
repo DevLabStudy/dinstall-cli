@@ -106,6 +106,7 @@ install -m 644 \
     "$ROOT_DIR/gui.py" \
     "$ROOT_DIR/setup_wizard.py" \
     "$ROOT_DIR/system_integration.py" \
+    "$ROOT_DIR/updater.py" \
     "$ROOT_DIR/bundles.json" \
     "$ROOT_DIR/catalog.json" \
     "$APPDIR/usr/lib/dinstall/"

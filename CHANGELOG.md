@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w projekcie **dinstall** są dokumentowane w tym pliku.
 
+## [v2.1.2] — 2026-12-21
+
+### RPM i wydanie
+- Dopracowano spec, zależności GTK/Pythona/PolicyKit i skrypt `rpmbuild`; RPM jest budowany i testowany w workflow wydania.
+- Aktualizowanie i usuwanie instalacji RPM kieruje do DNF zamiast używać ścieżki `.deb` lub usuwać pliki poza bazą RPM.
+- Dodano brakujący `updater.py` do pakietów `.deb`, AppImage i instalacji ze źródeł oraz ujednolicono numer wersji GUI.
+
 ## [v2.1.1] — 2026-12-13
 
 ### Poprawki

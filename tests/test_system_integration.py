@@ -8,6 +8,17 @@ import system_integration
 
 
 class SystemIntegrationTests(unittest.TestCase):
+    def test_rpm_uninstall_uses_package_manager_without_deleting_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            marker = Path(temporary) / ".rpm-managed"
+            marker.touch()
+            with patch.object(system_integration, "RPM_MANAGED_MARKER", marker), patch(
+                "system_integration.subprocess.run"
+            ) as run:
+                with self.assertRaisesRegex(RuntimeError, "dnf remove"):
+                    system_integration.request("uninstall")
+            run.assert_not_called()
+
     def test_appimage_install_creates_launcher_desktop_and_icon(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

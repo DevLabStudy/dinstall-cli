@@ -19,7 +19,8 @@ sed "s/^Version: .*/Version: $VERSION/" "$PACKAGE_DIR/control" > "$STAGE/DEBIAN/
 install -m 755 "$ROOT_DIR/dinstall.py" "$STAGE/usr/lib/dinstall/dinstall.py"
 install -m 644 "$ROOT_DIR/detect.py" "$ROOT_DIR/package_manager.py" \
     "$ROOT_DIR/bundles.json" "$ROOT_DIR/catalog.json" "$ROOT_DIR/gui.py" "$STAGE/usr/lib/dinstall/"
-install -m 644 "$ROOT_DIR/setup_wizard.py" "$ROOT_DIR/system_integration.py" "$STAGE/usr/lib/dinstall/"
+install -m 644 "$ROOT_DIR/setup_wizard.py" "$ROOT_DIR/system_integration.py" \
+    "$ROOT_DIR/updater.py" "$STAGE/usr/lib/dinstall/"
 install -m 755 "$ROOT_DIR/packaging/dinstall-wrapper" "$STAGE/usr/bin/dinstall"
 install -m 644 "$ROOT_DIR/packaging/dinstall.desktop" "$STAGE/usr/share/applications/dinstall.desktop"
 install -m 644 "$ROOT_DIR/packaging/dinstall.svg" "$STAGE/usr/share/icons/hicolor/scalable/apps/dinstall.svg"

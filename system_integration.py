@@ -16,6 +16,7 @@ NATIVE_DIR = Path("/usr/local/lib/dinstall")
 LAUNCHER = Path("/usr/local/bin/dinstall")
 DESKTOP_FILE = Path("/usr/share/applications/dinstall.desktop")
 ICON_FILE = Path("/usr/share/icons/hicolor/scalable/apps/dinstall.svg")
+RPM_MANAGED_MARKER = Path(__file__).with_name(".rpm-managed")
 NATIVE_FILES = (
     "dinstall.py",
     "detect.py",
@@ -23,6 +24,7 @@ NATIVE_FILES = (
     "gui.py",
     "setup_wizard.py",
     "system_integration.py",
+    "updater.py",
     "bundles.json",
     "catalog.json",
 )
@@ -123,6 +125,8 @@ def uninstall() -> None:
 
 def request(action: str, source: Optional[Path] = None) -> None:
     """Stage input outside a FUSE mount, then request only the named system action."""
+    if action == "uninstall" and RPM_MANAGED_MARKER.is_file():
+        raise RuntimeError("Pakiet RPM usuń przez 'sudo dnf remove dinstall'.")
     helper = Path(__file__).resolve()
     python = Path("/usr/bin/python3")
     if not python.is_file():

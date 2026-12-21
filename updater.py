@@ -19,6 +19,7 @@ GITHUB_RELEASE_URL = "https://api.github.com/repos/DevLabStudy/dinstall/releases
 USER_AGENT = "dinstall-updater"
 CACHE_TTL_SECONDS = 6 * 3600
 UPDATE_TMP_DIR = Path("/tmp/dinstall-update")
+RPM_MANAGED_MARKER = Path(__file__).with_name(".rpm-managed")
 
 
 def cache_file_path() -> Path:
@@ -56,6 +57,8 @@ class ReleaseInfo:
 def detect_install_mode() -> str:
     if os.environ.get("APPIMAGE"):
         return "appimage"
+    if RPM_MANAGED_MARKER.is_file():
+        return "rpm"
     if Path("/usr/bin/dinstall").exists():
         return "deb"
     if shutil.which("dpkg"):
@@ -202,6 +205,10 @@ def perform_update(
     if mode == "source":
         raise RuntimeError(
             "Uruchomiono ze źródeł — zaktualizuj repozytorium przez 'git pull'."
+        )
+    if mode == "rpm":
+        raise RuntimeError(
+            "Pakiet RPM aktualizuj przez 'sudo dnf upgrade dinstall' lub instalację nowego pliku RPM."
         )
 
     checksums_url = info.assets.get("SHA256SUMS.txt")

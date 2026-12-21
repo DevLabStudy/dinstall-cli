@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,28 @@ import updater
 
 
 class UpdaterTests(unittest.TestCase):
+    def test_rpm_installation_uses_dnf_instead_of_deb_self_update(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / ".rpm-managed"
+            marker.touch()
+            with patch.object(updater, "RPM_MANAGED_MARKER", marker), patch.dict(
+                os.environ, {}, clear=True
+            ), patch.object(updater, "download_file") as download:
+                self.assertEqual(updater.detect_install_mode(), "rpm")
+                info = updater.ReleaseInfo("v2.2.0", "2.2.0", "", "", {})
+                with self.assertRaisesRegex(RuntimeError, "dnf upgrade"):
+                    updater.perform_update(info)
+                download.assert_not_called()
+
+    def test_appimage_takes_precedence_over_rpm_marker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            marker = Path(tmp) / ".rpm-managed"
+            marker.touch()
+            with patch.object(updater, "RPM_MANAGED_MARKER", marker), patch.dict(
+                os.environ, {"APPIMAGE": "/tmp/dinstall.AppImage"}
+            ):
+                self.assertEqual(updater.detect_install_mode(), "appimage")
+
     def test_semantic_version_comparison(self):
         self.assertTrue(updater.is_newer_version("2.0.6", "2.1.0"))
         self.assertTrue(updater.is_newer_version("2.0.6", "v2.1.0"))

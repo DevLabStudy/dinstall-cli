@@ -58,13 +58,48 @@ jobs:
             dist/dinstall-x86_64.AppImage
           if-no-files-found: error
 
+  build-rpm:
+    name: Build and verify Fedora RPM
+    runs-on: ubuntu-latest
+    container: fedora:latest
+    steps:
+      - name: Install build tools
+        run: dnf install -y rpm-build desktop-file-utils python3 tar gzip
+
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.ref }}
+
+      - name: Build RPM
+        run: ./packaging/rpm/build-rpm.sh
+
+      - name: Verify installation and removal
+        run: |
+          dnf install -y ./dist/dinstall-*.noarch.rpm
+          rpm -q dinstall
+          dinstall --version
+          python3 -c 'import sys; sys.path.insert(0, "/usr/lib/dinstall"); import gui'
+          dnf remove -y dinstall
+          test ! -e /usr/bin/dinstall
+          test ! -e /usr/share/applications/dinstall.desktop
+
+      - name: Upload RPM
+        uses: actions/upload-artifact@v4
+        with:
+          name: dinstall-rpm
+          path: dist/dinstall-*.noarch.rpm
+          if-no-files-found: error
+
   release:
     name: Publish GitHub Release
-    needs: build
+    needs: [build, build-rpm]
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag || github.ref }}
 
       - name: Extract release notes from CHANGELOG.md
         env:
@@ -88,9 +123,15 @@ jobs:
           name: dinstall-release
           path: release-artifacts
 
+      - name: Download RPM artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dinstall-rpm
+          path: release-artifacts
+
       - name: Generate release checksums
         working-directory: release-artifacts
-        run: sha256sum dinstall_amd64.deb dinstall-x86_64.AppImage > SHA256SUMS.txt
+        run: sha256sum dinstall_amd64.deb dinstall-x86_64.AppImage dinstall-*.noarch.rpm > SHA256SUMS.txt
 
       - name: Publish packages and checksums
         uses: softprops/action-gh-release@v2
@@ -102,4 +143,5 @@ jobs:
           files: |
             release-artifacts/dinstall_amd64.deb
             release-artifacts/dinstall-x86_64.AppImage
+            release-artifacts/dinstall-*.noarch.rpm
             release-artifacts/SHA256SUMS.txt

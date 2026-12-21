@@ -12,10 +12,10 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk
 
+from dinstall import VERSION
 from system_integration import request
 
 
-VERSION = "2.1.1"
 CSS = """
 window, .wizard-shell { background-color: #090d16; color: #e2e8f0; }
 .hero { background-color: #0f172a; border-bottom: 1px solid rgba(148,163,184,0.15); }
