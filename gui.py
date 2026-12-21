@@ -20,7 +20,9 @@ except (ImportError, ValueError) as error:
     raise RuntimeError(
         "Brakuje GTK 3 dla Pythona. Debian/Ubuntu: "
         "sudo apt install python3-gi gir1.2-gtk-3.0; Fedora: "
-        "sudo dnf install python3-gobject gtk3."
+        "sudo dnf install python3-gobject gtk3; Arch: "
+        "sudo pacman -S python-gobject gtk3; openSUSE: "
+        "sudo zypper install python3-gobject gtk3."
     ) from error
 
 from dinstall import VERSION

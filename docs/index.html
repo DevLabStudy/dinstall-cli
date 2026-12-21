@@ -450,9 +450,9 @@
           <div class="hero-badge hero-badge-format">
             <button class="badge-trigger" type="button" aria-expanded="false">
               <span class="badge-icon">⬡</span>
-              <span class="badge-text"><strong>FORMAT: AppImage &amp; .deb</strong>Portable lub natywnie</span>
+              <span class="badge-text"><strong>FORMAT: AppImage · .deb · .rpm</strong>Portable lub natywnie</span>
             </button>
-            <div class="badge-popover" role="tooltip"><strong>Wybierz sposób instalacji</strong>Jeden release dostarcza klikalny AppImage z kreatorem, paczkę Debian i szybki skrypt.</div>
+            <div class="badge-popover" role="tooltip"><strong>Wybierz sposób instalacji</strong>Jeden release dostarcza klikalny AppImage z kreatorem, paczki Debian i RPM oraz szybki skrypt.</div>
           </div>
         </div>
       </div>
@@ -636,6 +636,34 @@
           <p>Przegląd zmian w kolejnych wersjach projektu <code>dinstall</code>.</p>
         </div>
         <div class="cards" style="display:grid;gap:16px;">
+          <article class="card" style="background:#131c2e;border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#4ade80;font-size:1.1rem;">v2.1.2</strong>
+              <span style="color:#94a3b8;font-size:0.85rem;">2026-12-21</span>
+            </div>
+            <ul style="margin:0;padding-left:18px;color:#cbd5e1;line-height:1.6;">
+              <li>Uzupełniono wydanie RPM oraz automatyczne budowanie i test instalacji paczki na Fedorze.</li>
+              <li>Aktualizacja i usuwanie instalacji RPM korzystają z DNF, a <code>updater.py</code> jest dołączany do paczek .deb, RPM i AppImage.</li>
+            </ul>
+          </article>
+          <article class="card" style="background:#131c2e;border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#4ade80;font-size:1.1rem;">v2.1.1</strong>
+              <span style="color:#94a3b8;font-size:0.85rem;">2026-12-13</span>
+            </div>
+            <ul style="margin:0;padding-left:18px;color:#cbd5e1;line-height:1.6;">
+              <li>Przywrócono ciemne tło listy pakietów i panelu bocznego GTK 3 oraz poprawiono kontrast zainstalowanych aplikacji.</li>
+            </ul>
+          </article>
+          <article class="card" style="background:#131c2e;border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong style="color:#4ade80;font-size:1.1rem;">v2.1.0</strong>
+              <span style="color:#94a3b8;font-size:0.85rem;">2026-12-13</span>
+            </div>
+            <ul style="margin:0;padding-left:18px;color:#cbd5e1;line-height:1.6;">
+              <li>Dodano automatyczne sprawdzanie i instalowanie aktualizacji z weryfikacją SHA-256 w CLI, GUI, paczce Debian i AppImage.</li>
+            </ul>
+          </article>
           <article class="card" style="background:#131c2e;border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:20px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <strong style="color:#4ade80;font-size:1.1rem;">v2.0.6</strong>
