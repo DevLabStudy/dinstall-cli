@@ -549,7 +549,12 @@ class DInstallWindow(Gtk.Window):
 
     def _check_updates_bg(self) -> None:
         current_version = VERSION
-        info = check_for_update(current_version, force=False)
+        try:
+            info = check_for_update(current_version, force=False)
+        except RuntimeError as error:
+            GLib.idle_add(self._append_log, f"Błąd sprawdzania aktualizacji: {error}\n")
+            GLib.idle_add(self.log_revealer.set_reveal_child, True)
+            return
         if info and info.update_available:
             GLib.idle_add(self._show_update_banner, info)
 

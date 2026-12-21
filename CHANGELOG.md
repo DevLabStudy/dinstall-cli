@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w projekcie **dinstall** są dokumentowane w tym pliku.
 
+## Unreleased
+
+- Naprawiono rozpoznawanie instalacji ze źródeł, porównywanie wersji semver
+  oraz obsługę błędów sieci, limitów API i brakujących plików wydania.
+- Aktualizacje Debian używają APT i prywatnego katalogu tymczasowego, a AppImage
+  jest weryfikowany przed atomową podmianą.
+
 ## [v2.1.2] — 2026-12-21
 
 ### RPM i wydanie

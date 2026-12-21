@@ -373,7 +373,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.check_update:
         from updater import check_for_update
 
-        info = check_for_update(VERSION, force=True)
+        try:
+            info = check_for_update(VERSION, force=True)
+        except RuntimeError as error:
+            print(f"dinstall: {error}", file=sys.stderr)
+            return 1
         if info is None:
             print("dinstall: nie udało się sprawdzić aktualizacji.", file=sys.stderr)
             return 1
@@ -390,7 +394,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.update:
         from updater import check_for_update, perform_update
 
-        info = check_for_update(VERSION, force=True)
+        try:
+            info = check_for_update(VERSION, force=True)
+        except RuntimeError as error:
+            print(f"dinstall: {error}", file=sys.stderr)
+            return 1
         if info is None:
             print("dinstall: nie udało się sprawdzić aktualizacji.", file=sys.stderr)
             return 1

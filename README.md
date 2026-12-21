@@ -11,6 +11,9 @@ Wersja 2.1.2 dopracowuje pakiet RPM oraz jego instalację i usuwanie przez DNF.
 Workflow wydania przygotowuje `.rpm`, `.deb`, AppImage i `SHA256SUMS.txt`.
 Samoaktualizacja aplikacji obsługuje `.deb` i AppImage; pakiet RPM aktualizuje
 się przez DNF albo instalując nowszy plik RPM.
+`dinstall --check-update` zgłasza błędy sieci i limity API GitHub.
+`dinstall --update` weryfikuje sumę przed instalacją przez APT lub wymianą
+AppImage; uruchomienie ze źródeł wymaga `git pull`.
 
 1. AppImage: pobierz z [GitHub Releases](https://github.com/DevLabStudy/dinstall/releases),
    uruchom `chmod +x dinstall-x86_64.AppImage`, a następnie kliknij plik.
