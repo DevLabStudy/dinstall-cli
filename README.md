@@ -155,6 +155,18 @@ Debian:
 ./packaging/build-deb.sh
 ```
 
+Fedora i kompatybilne dystrybucje RPM:
+
+```bash
+./packaging/rpm/build-rpm.sh
+sudo dnf install ./dist/dinstall-2.1.1-1.fc*.noarch.rpm
+```
+
+RPM jest pakietem `noarch`; interfejs GTK wymaga `python3-gobject`, GTK 3
+(`gtk3`) i PolicyKit. Samo przygotowanie nie zastępuje testu instalacji na
+Fedora. Przy uruchomieniu GUI ze źródeł na Debianie/Ubuntu brak GTK 3 jest
+naprawiany poleceniem `sudo apt install python3-gi gir1.2-gtk-3.0`.
+
 AppImage x86_64 (na Debianie/Ubuntu z GTK 3, PyGObject, `curl` i `python3`):
 
 ```bash

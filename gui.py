@@ -11,10 +11,17 @@ import threading
 from pathlib import Path
 from typing import Dict, List
 
-import gi
+try:
+    import gi
 
-gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, Gtk
+    gi.require_version("Gtk", "3.0")
+    from gi.repository import GLib, Gtk
+except (ImportError, ValueError) as error:
+    raise RuntimeError(
+        "Brakuje GTK 3 dla Pythona. Debian/Ubuntu: "
+        "sudo apt install python3-gi gir1.2-gtk-3.0; Fedora: "
+        "sudo dnf install python3-gobject gtk3."
+    ) from error
 
 from package_manager import InstallReport, PackageManager
 from system_integration import request as request_system_action
@@ -112,7 +119,7 @@ entry, searchentry {
     border: 1px solid rgba(148, 163, 184, 0.24);
     border-radius: 10px;
     padding: 10px 14px;
-    min-width: 280px;
+    min-width: 220px;
 }
 entry:focus, searchentry:focus {
     border-color: #4ade80;
@@ -153,7 +160,7 @@ def _bundles() -> List[Dict[str, object]]:
 
 class DInstallWindow(Gtk.Window):
     def __init__(self, system: Dict[str, object], manager: PackageManager):
-        super().__init__(title="dinstall — DevLabOS")
+        super().__init__(title="dinstall — instalator pakietów Linux")
         self.system = system
         self.manager = manager
         self.entries = []
@@ -164,7 +171,7 @@ class DInstallWindow(Gtk.Window):
         self.selected = set()
         self.category = "all"
         self.busy = False
-        self.set_default_size(1100, 740)
+        self.set_default_size(960, 680)
         self.set_position(Gtk.WindowPosition.CENTER)
         self.connect("destroy", Gtk.main_quit)
         self._load_catalog()
@@ -217,7 +224,7 @@ class DInstallWindow(Gtk.Window):
         brand = Gtk.Label(label="dinstall")
         brand.get_style_context().add_class("brand")
         header.pack_start(brand, False, False, 0)
-        subtitle = Gtk.Label(label="DevLabOS  ·  {}".format(self.system.get("distro_pretty", "Linux")))
+        subtitle = Gtk.Label(label=str(self.system.get("distro_pretty", "Linux")))
         subtitle.get_style_context().add_class("subtitle")
         header.pack_start(subtitle, False, False, 0)
         settings_button = Gtk.Button(label="Ustawienia")

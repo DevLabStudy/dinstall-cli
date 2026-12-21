@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090d16">
-  <meta name="description" content="dinstall — hybrydowy instalator pakietów Linux. Wybierz nowoczesne GUI GTK, lekki terminalowy CLI, AppImage lub paczkę .deb.">
-  <meta property="og:title" content="dinstall — instaluj po swojemu">
-  <meta property="og:description" content="Lekki, hybrydowy menedżer i instalator oprogramowania dla Debiana, Ubuntu i DevLabOS.">
+  <meta name="description" content="dinstall to szybki instalator pakietów Linux: komendy, natywne menedżery APT/DNF/Pacman i gotowe zestawy dla administratorów.">
+  <meta property="og:title" content="dinstall — szybki instalator pakietów Linux">
+  <meta property="og:description" content="Lekki instalator pakietów dla Debiana, Fedory, Arch i openSUSE. CLI, GUI GTK i gotowe zestawy.">
   <meta property="og:type" content="website">
   <title>dinstall — instaluj pakiety po swojemu</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -19,9 +19,9 @@
       --line: rgba(148, 163, 184, .15);
       --text: #f1f5f9;
       --muted: #9aa8b8;
-      --green: #4ade80;
-      --green-deep: #10b981;
-      --blue: #79b8ff;
+      --green: #e34b55;
+      --green-deep: #b42332;
+      --blue: #66c7ff;
       --max: 1160px;
     }
 
@@ -110,7 +110,7 @@
     .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
     .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 14px rgba(74, 222, 128, .8); content: ""; }
     h1 { max-width: 690px; margin: 22px 0 20px; font-size: clamp(48px, 6vw, 74px); line-height: .99; letter-spacing: -.075em; }
-    h1 span { background: linear-gradient(100deg, #4ade80 8%, #a7f3d0 50%, #10b981 100%); background-clip: text; -webkit-text-fill-color: transparent; }
+    h1 span { background: linear-gradient(100deg, #e34b55 8%, #f1a08a 50%, #66c7ff 100%); background-clip: text; -webkit-text-fill-color: transparent; }
     .hero-copy { max-width: 600px; margin: 0; color: var(--muted); font-size: 17px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 28px; }
     .button { min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 17px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; font-weight: 680; text-decoration: none; transition: transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease; }
@@ -238,6 +238,12 @@
     .feature-icon { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 17px; border: 1px solid rgba(74, 222, 128, .18); border-radius: 11px; background: rgba(74, 222, 128, .08); color: var(--green); font-size: 15px; }
     .feature-card h3, .download-card h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -.025em; }
     .feature-card p, .download-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .package-matrix { margin-top: 30px; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: rgba(15, 23, 42, .62); }
+    .package-matrix table { width: 100%; min-width: 580px; border-collapse: collapse; text-align: left; }
+    .package-matrix th, .package-matrix td { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+    .package-matrix th { color: var(--blue); font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .package-matrix td { color: var(--muted); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .package-matrix td:first-child { color: var(--text); font-family: inherit; font-weight: 650; }
 
     .mode-section { border-top: 1px solid rgba(148, 163, 184, .08); border-bottom: 1px solid rgba(148, 163, 184, .08); background: radial-gradient(ellipse at 50% 20%, rgba(19, 50, 48, .16), transparent 60%); }
     .mode-layout { display: grid; grid-template-columns: .82fr 1.18fr; align-items: start; gap: 36px; }
@@ -300,7 +306,8 @@
       .nav { min-height: 68px; flex-wrap: wrap; padding: 12px 0; }
       .nav-links { width: 100%; justify-content: space-between; gap: 10px; overflow-x: auto; padding-bottom: 2px; font-size: 11px; }
       .hero { padding: 65px 0 50px; }
-      .hero-inner { grid-template-columns: 1fr; }
+      .hero-inner { grid-template-columns: minmax(0, 1fr); }
+      .hero-inner > div:first-child { min-width: 0; }
       .hero-copy { max-width: 680px; }
       .hero-visual { min-height: 405px; margin-top: 6px; }
       .app-window { width: min(100%, 520px); }
@@ -360,9 +367,10 @@
         <span class="brand-name">d<span>install</span></span>
       </a>
       <nav class="nav-links" aria-label="Nawigacja główna">
-        <a href="#features">Funkcje</a>
-        <a href="#modes">Tryby pracy</a>
+        <a href="#features">Pakiety</a>
+        <a href="#modes">CLI / GUI</a>
         <a href="#download">Pobierz</a>
+        <a class="nav-external" href="https://devlabos.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabOS — system ↗</a>
         <a class="nav-external" href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a class="nav-external" href="https://devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabStudy ↗</a>
       </nav>
@@ -373,9 +381,9 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div class="hero-content">
-          <div class="eyebrow">DevLabStudy · Linux software</div>
-          <h1>Instaluj pakiety po swojemu. <span>Graficznie lub w terminalu.</span></h1>
-          <p class="hero-copy">Lekki, hybrydowy menedżer i instalator oprogramowania dla Debiana, Ubuntu i DevLabOS. Działa jako klikalny AppImage z kreatorem instalacji, natywna paczka <code>.deb</code> lub szybki skrypt terminalowy.</p>
+          <div class="eyebrow">Narzędzie · nie dystrybucja</div>
+          <h1>Pakiety Linux. <span>Szybko, natywnie, po swojemu.</span></h1>
+          <p class="hero-copy">dinstall to lekki instalator i wyszukiwarka pakietów — nie system operacyjny. Korzysta z APT, DNF, YUM, Pacman i Zypper, a gotowe zestawy upraszczają konfigurację serwera lub homelabu.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://github.com/DevLabStudy/dinstall/releases/latest/download/dinstall-x86_64.AppImage" target="_blank" rel="noopener noreferrer">Pobierz AppImage (x86_64) <span class="arrow" aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="https://github.com/DevLabStudy/dinstall/releases/latest/download/dinstall_amd64.deb">Pobierz paczkę .deb</a>
@@ -384,7 +392,7 @@
             <code id="install-command">curl -fsSL https://dinstall.devlabstudy.ovh/install.sh | bash</code>
             <button class="copy-button" id="copy-command" type="button" aria-label="Skopiuj komendę instalacji">Kopiuj</button>
           </div>
-          <div class="version-note"><span>v2.1.1</span> GUI GTK · AppImage · CLI/TUI</div>
+          <div class="version-note"><span>v2.1.1</span> Debian · Fedora · Arch · openSUSE</div>
         </div>
 
         <div class="hero-visual" aria-label="Podgląd aplikacji dinstall">
@@ -392,7 +400,7 @@
           <div class="visual-ring" aria-hidden="true"></div>
           <div class="app-window">
             <div class="window-bar">
-              <div class="window-title"><span class="window-icon">d</span> dinstall <span style="color:#708096;font-weight:400">— DevLabOS</span></div>
+              <div class="window-title"><span class="window-icon">d</span> dinstall <span style="color:#708096;font-weight:400">— pakiety systemowe</span></div>
               <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
             </div>
             <div class="mock-body">
@@ -453,9 +461,9 @@
     <section class="section" id="features">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="section-kicker">Jedno narzędzie. Pełna kontrola.</span>
+          <span class="section-kicker">Narzędzie do instalowania oprogramowania</span>
           <h2>Pakiety i zestawy, bez zbędnego ciężaru.</h2>
-          <p class="section-copy">dinstall korzysta z natywnych menedżerów dystrybucji. Wybierasz interfejs, pakiety i moment instalacji — resztą zajmuje się system.</p>
+          <p class="section-copy">dinstall nie zastępuje dystrybucji ani jej repozytoriów. Wybierasz pakiety, a instalację wykonuje natywny menedżer systemu.</p>
         </div>
         <div class="feature-grid">
           <article class="feature-card reveal">
@@ -488,6 +496,18 @@
             <h3>Portable albo systemowo</h3>
             <p>Uruchom AppImage jednorazowo lub zintegruj go z menu aplikacji. Możesz też wybrać natywną paczkę .deb.</p>
           </article>
+        </div>
+        <div class="package-matrix" aria-label="Przykładowe pakiety obsługiwane przez dinstall">
+          <table>
+            <thead><tr><th>Pakiet</th><th>Debian · APT</th><th>Fedora · DNF</th><th>Arch · Pacman</th><th>openSUSE · Zypper</th></tr></thead>
+            <tbody>
+              <tr><td>Git</td><td>git</td><td>git</td><td>git</td><td>git</td></tr>
+              <tr><td>Python 3</td><td>python3</td><td>python3</td><td>python</td><td>python3</td></tr>
+              <tr><td>Nginx</td><td>nginx</td><td>nginx</td><td>nginx</td><td>nginx</td></tr>
+              <tr><td>Nmap</td><td>nmap</td><td>nmap</td><td>nmap</td><td>nmap</td></tr>
+              <tr><td>FFmpeg</td><td>ffmpeg</td><td>ffmpeg</td><td>ffmpeg</td><td>ffmpeg</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -662,7 +682,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div><span class="footer-brand">dinstall</span> <span>· część ekosystemu DevLabStudy</span></div>
+      <div><span class="footer-brand">dinstall</span> <span>· szybki instalator pakietów Linux</span></div>
       <div class="footer-links">
         <a href="https://github.com/DevLabStudy/dinstall" target="_blank" rel="noopener noreferrer">Kod źródłowy</a>
         <a href="https://devlabos.devlabstudy.ovh/" target="_blank" rel="noopener noreferrer">DevLabOS</a>
