@@ -11,7 +11,7 @@
   <meta property="og:image" content="https://www.devlabstudy.ovh/assets/images/social-preview.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://dinstall.devlabstudy.ovh/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>dinstall 2.1.2 — GUI, TUI i CLI dla Linuxa</title>
   <script>
     try {
@@ -310,6 +310,37 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
     }
+
+    /* --- dinstall: układ terminal-first --- */
+    .hero.hero-cli { display: block; padding: clamp(24px, 4vw, 48px); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 70%); }
+    .hero-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-bottom: 30px; }
+    .hero-cli h1 { max-width: none; font-size: clamp(3rem, 9vw, 5.5rem); }
+    .hero-cli .hero-copy { margin-top: 16px; }
+    .hero-side .hero-badges { margin-top: 0; }
+    .terminal-xl { width: 100%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 30px 80px -30px color-mix(in srgb, var(--accent) 45%, #000); }
+    .term-body { padding: clamp(16px, 3vw, 30px); font: .95rem/1.7 "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
+    .term-body .output { margin: 2px 0 18px 22px; overflow-x: auto; white-space: nowrap; }
+    .term-cmd { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #d7fbe5; font: inherit; text-align: left; cursor: pointer; }
+    .term-cmd:hover, .term-cmd:focus-visible { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: rgba(255,255,255,.04); }
+    .term-copy { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; color: #8aab98; font-size: .66rem; text-transform: uppercase; }
+    .term-cmd.done .term-copy { color: var(--accent); border-color: var(--accent); }
+    .mode-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .mode-block { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .mode-block header { display: flex; align-items: center; gap: 12px; }
+    .mode-block h3 { font-size: 1.4rem; }
+    .mode-block p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .mode-tag { padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 6px; color: var(--accent); font: 700 .66rem "JetBrains Mono", monospace; }
+    .pkg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 4px; }
+    .copy-line, .sha { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-code); color: #d7fbe5; }
+    .copy-line code, .sha code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: .8rem; }
+    .sha > span { color: var(--amber); font: 700 .62rem "JetBrains Mono", monospace; }
+    .copy-btn { flex: none; min-height: 30px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(255,255,255,.06); color: inherit; font-size: .74rem; font-weight: 650; cursor: pointer; }
+    .copy-btn:hover { border-color: var(--accent); }
+    .mode-block .actions { margin-top: auto; padding-top: 4px; }
+    .verify-bar { display: grid; grid-template-columns: 1fr minmax(0, 1.2fr) auto; gap: 16px; align-items: center; margin-top: 14px; padding: 16px 18px; border: 1px dashed color-mix(in srgb, var(--amber) 45%, var(--line)); border-radius: var(--radius); background: var(--surface); font-size: .9rem; }
+    @media (max-width: 980px) { .hero-top, .verify-bar { grid-template-columns: 1fr; } .mode-blocks { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .hero.hero-cli { padding: 18px 14px; } .term-body { font-size: .8rem; padding: 12px 8px; } .term-copy { display: none; } .copy-line, .sha { flex-wrap: wrap; } .mode-block { padding: 16px; } }
+
   </style>
 </head>
 <body>
@@ -317,8 +348,7 @@
     <div class="container nav">
       <a class="brand" href="#top"><span class="brand-mark">DI</span><span>dinstall</span></a>
       <nav class="nav-links" aria-label="Nawigacja dinstall">
-        <a href="#download">Pobierz</a>
-        <a href="#modes">Tryby</a>
+        <a href="#download">Tryby i pobieranie</a>
         <a href="#managers">Managerowie</a>
         <a href="#bundles">Zestawy</a>
         <a href="#faq">FAQ</a>
@@ -331,38 +361,39 @@
   </header>
 
   <main id="top" class="container">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">STABLE RELEASE · v2.1.2</p>
-        <h1>dinstall<span>_</span></h1>
-        <p class="hero-copy">Jeden interfejs do wyszukiwania, sprawdzania i instalowania pakietów przez natywny menedżer systemu. Działa jako GTK GUI, TUI curses, CLI headless i przenośny AppImage.</p>
-        <div class="hero-badges">
-          <span class="badge stable">v2.1.2 stable</span>
-          <span class="badge">Python 3.9+</span>
-          <span class="badge">5 managerów</span>
-          <span class="badge">DEB · RPM · AppImage</span>
+    <section class="hero hero-cli">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">STABLE RELEASE · v2.1.2</p>
+          <h1>dinstall<span>_</span></h1>
+          <p class="hero-copy">Jeden interfejs do wyszukiwania, sprawdzania i instalowania pakietów przez natywny menedżer systemu. GTK GUI, TUI curses, CLI headless i przenośny AppImage.</p>
         </div>
-        <div class="actions">
-          <a class="button primary" href="#download">Wybierz format ↓</a>
-          <a class="button" href="https://github.com/DevLabStudy/dinstall-cli" target="_blank" rel="noopener">Kod źródłowy ↗</a>
+        <div class="hero-side">
+          <div class="hero-badges">
+            <span class="badge stable">v2.1.2 stable</span>
+            <span class="badge">Python 3.9+</span>
+            <span class="badge">5 managerów</span>
+            <span class="badge">DEB · RPM · AppImage</span>
+          </div>
+          <div class="actions">
+            <a class="button primary" href="#download">Wybierz tryb ↓</a>
+            <a class="button" href="https://github.com/DevLabStudy/dinstall-cli" target="_blank" rel="noopener">Kod źródłowy ↗</a>
+          </div>
         </div>
       </div>
-      <div class="terminal" aria-label="Przykład użycia CLI">
+      <div class="terminal terminal-xl" aria-label="Interaktywny terminal — kliknij komendę, aby skopiować">
         <div class="terminal-bar">
           <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
-          <span class="terminal-label">dinstall 2.1.2 · terminal</span>
+          <span class="terminal-label">dinstall 2.1.2 · kliknij komendę, by skopiować</span>
         </div>
-        <pre><span class="prompt">$</span> dinstall detect
-<span class="output">Wykryto: Debian GNU/Linux 12 (apt).
-
-</span><span class="prompt">$</span> dinstall search dns
-<span class="output">bind9       nie      DNS server
-dnsutils    nie      Clients provided with BIND
-
-</span><span class="prompt">$</span> dinstall install curl git
-<span class="output">[1/2] curl — already installed
-[2/2] git — installed
-Raport: 1 installed, 0 errors</span></pre>
+        <div class="term-body">
+          <button class="term-cmd" type="button" data-text="dinstall detect"><span class="prompt">$</span> dinstall detect <span class="term-copy">kopiuj</span></button>
+          <div class="output">Wykryto: Debian GNU/Linux 12 (apt).</div>
+          <button class="term-cmd" type="button" data-text="dinstall search dns"><span class="prompt">$</span> dinstall search dns <span class="term-copy">kopiuj</span></button>
+          <div class="output">bind9       nie      DNS server<br>dnsutils    nie      Clients provided with BIND</div>
+          <button class="term-cmd" type="button" data-text="dinstall install curl git"><span class="prompt">$</span> dinstall install curl git <span class="term-copy">kopiuj</span></button>
+          <div class="output">[1/2] curl — already installed<br>[2/2] git — installed<br>Raport: 1 installed, 0 errors</div>
+        </div>
       </div>
     </section>
 
@@ -375,98 +406,64 @@ Raport: 1 installed, 0 errors</span></pre>
 
     <section class="section" id="download">
       <div class="section-head">
-        <div><p class="eyebrow">01 · POBIERANIE</p><h2>Wybierz format zgodny z systemem</h2></div>
-        <p class="section-copy">Wydanie v2.1.2 publikuje zweryfikowane pliki i <code>SHA256SUMS.txt</code>. Nie pobieraj archiwum z losowego commita, jeśli potrzebujesz instalatora.</p>
+        <div><p class="eyebrow">01 · TRYBY PRACY I POBIERANIE</p><h2>Wybierz tryb, pobierz, zweryfikuj</h2></div>
+        <p class="section-copy">GUI, TUI i CLI używają tego samego backendu. Domyślnie dinstall wybiera GUI w sesji graficznej, a w terminalu TUI; tryb można wymusić flagą. Sumy SHA256 każdego pliku są w <code>SHA256SUMS.txt</code> przy wydaniu v2.1.2.</p>
       </div>
-      <div class="download-grid">
-        <article class="download-card">
-          <p class="package-name">dinstall-x86_64.AppImage</p>
-          <h3>AppImage · x86_64</h3>
-          <p>Tryb portable i kreator instalacji. Dane aplikacji trafiają obok AppImage do <code>dinstall-data/</code> albo do <code>~/.config/dinstall/</code>.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest/download/dinstall-x86_64.AppImage">Pobierz AppImage ↓</a>
-          </div>
-          <pre class="command-box" style="margin-top:14px"><code>chmod +x dinstall-x86_64.AppImage
-./dinstall-x86_64.AppImage</code></pre>
+      <div class="mode-blocks">
+        <article class="mode-block">
+          <header><span class="mode-tag">GTK 3</span><h3>GUI</h3></header>
+          <p>Katalog, kategorie, wyszukiwarka, wielokrotny wybór, postęp i logi. Instalacja przez <code>pkexec</code>.</p>
+          <div class="copy-line"><code>dinstall --gui</code><button class="copy-btn" type="button" data-text="dinstall --gui">Kopiuj</button></div>
+          <div class="pkg"><span class="package-name">dinstall_amd64.deb</span><span class="muted">Debian · Ubuntu · DevLabOS</span></div>
+          <div class="copy-line"><code>sudo apt install ./dinstall_amd64.deb</code><button class="copy-btn" type="button" data-text="sudo apt install ./dinstall_amd64.deb">Kopiuj</button></div>
+          <div class="sha"><span>SHA256</span><code>sha256sum dinstall_amd64.deb</code><button class="copy-btn" type="button" data-text="sha256sum dinstall_amd64.deb">Kopiuj</button></div>
+          <div class="actions"><a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest/download/dinstall_amd64.deb">Pobierz .deb ↓</a></div>
         </article>
-        <article class="download-card">
-          <p class="package-name">dinstall_amd64.deb</p>
-          <h3>Debian / Ubuntu / DevLabOS</h3>
-          <p>Paczka all-architecture z zależnościami Python 3.9+, Rich, GTK 3, PolicyKit, curl i APT.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest/download/dinstall_amd64.deb">Pobierz .deb ↓</a>
-          </div>
-          <pre class="command-box" style="margin-top:14px"><code>sudo apt install ./dinstall_amd64.deb</code></pre>
+        <article class="mode-block">
+          <header><span class="mode-tag">CURSES</span><h3>TUI</h3></header>
+          <p>Lista zestawów, wyszukiwarka, zaznaczanie spacją i instalacja Enterem. Nawigacja strzałkami lub j/k.</p>
+          <div class="copy-line"><code>dinstall --tui</code><button class="copy-btn" type="button" data-text="dinstall --tui">Kopiuj</button></div>
+          <div class="pkg"><span class="package-name">dinstall-2.1.2-1.fc45.noarch.rpm</span><span class="muted">Fedora · dystrybucje RPM</span></div>
+          <div class="copy-line"><code>sudo dnf install ./dinstall-2.1.2-*.noarch.rpm</code><button class="copy-btn" type="button" data-text="sudo dnf install ./dinstall-2.1.2-*.noarch.rpm">Kopiuj</button></div>
+          <div class="sha"><span>SHA256</span><code>sha256sum -c SHA256SUMS.txt --ignore-missing</code><button class="copy-btn" type="button" data-text="sha256sum -c SHA256SUMS.txt --ignore-missing">Kopiuj</button></div>
+          <div class="actions"><a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/tag/v2.1.2">Otwórz RPM v2.1.2 ↗</a></div>
         </article>
-        <article class="download-card">
-          <p class="package-name">dinstall-2.1.2-1.fc45.noarch.rpm</p>
-          <h3>Fedora / dystrybucje RPM</h3>
-          <p>Pakiet noarch budowany i testowany na Fedorze. Aktualizacja i usuwanie jest prowadzone przez DNF.</p>
-          <div class="actions">
-            <a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/tag/v2.1.2">Otwórz RPM v2.1.2 ↓</a>
-          </div>
-          <pre class="command-box" style="margin-top:14px"><code>sudo dnf install ./dinstall-2.1.2-*.noarch.rpm</code></pre>
+        <article class="mode-block">
+          <header><span class="mode-tag">HEADLESS</span><h3>CLI</h3></header>
+          <p>Nieinteraktywne polecenia do skryptów i serwerów bez DISPLAY: wykrywanie, wyszukiwanie, informacje i instalacja.</p>
+          <div class="copy-line"><code>dinstall info nginx</code><button class="copy-btn" type="button" data-text="dinstall info nginx">Kopiuj</button></div>
+          <div class="pkg"><span class="package-name">install.sh</span><span class="muted">Debian/Ubuntu → .deb, reszta → ~/.local</span></div>
+          <div class="copy-line"><code>curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; less install.sh &amp;&amp; bash install.sh</code><button class="copy-btn" type="button" data-text="curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; less install.sh &amp;&amp; bash install.sh">Kopiuj</button></div>
+          <div class="sha"><span>SHA256</span><code>sha256sum install.sh</code><button class="copy-btn" type="button" data-text="sha256sum install.sh">Kopiuj</button></div>
+          <div class="actions"><a class="button primary" href="https://dinstall.devlabstudy.ovh/install.sh">Pobierz install.sh ↓</a></div>
         </article>
-        <article class="download-card">
-          <p class="package-name">install.sh · headless</p>
-          <h3>Instalacja skryptem</h3>
-          <p>Na Debianie/Ubuntu wybiera `.deb`; na pozostałych systemach kopiuje pliki do <code>~/.local</code>.</p>
-          <div class="actions">
-            <a class="button" href="#faq">Instrukcja bezpiecznego uruchomienia</a>
-          </div>
-          <pre class="command-box" style="margin-top:14px"><code>curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh
-less install.sh
-bash install.sh</code></pre>
+        <article class="mode-block">
+          <header><span class="mode-tag">PORTABLE</span><h3>AppImage</h3></header>
+          <p>Tryb przenośny z kreatorem instalacji. Dane trafiają do <code>dinstall-data/</code> obok pliku albo do <code>~/.config/dinstall/</code>.</p>
+          <div class="copy-line"><code>./dinstall-x86_64.AppImage</code><button class="copy-btn" type="button" data-text="./dinstall-x86_64.AppImage">Kopiuj</button></div>
+          <div class="pkg"><span class="package-name">dinstall-x86_64.AppImage</span><span class="muted">x86_64</span></div>
+          <div class="copy-line"><code>chmod +x dinstall-x86_64.AppImage</code><button class="copy-btn" type="button" data-text="chmod +x dinstall-x86_64.AppImage">Kopiuj</button></div>
+          <div class="sha"><span>SHA256</span><code>sha256sum dinstall-x86_64.AppImage</code><button class="copy-btn" type="button" data-text="sha256sum dinstall-x86_64.AppImage">Kopiuj</button></div>
+          <div class="actions"><a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest/download/dinstall-x86_64.AppImage">Pobierz AppImage ↓</a></div>
         </article>
       </div>
-      <div class="actions">
-        <a class="button" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest">Wydanie v2.1.2 ↗</a>
-        <a class="button" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt ↓</a>
-      </div>
-    </section>
-
-    <section class="section" id="modes">
-      <div class="section-head">
-        <div><p class="eyebrow">02 · TRYBY PRACY</p><h2>GUI, TUI i CLI używają tego samego backendu</h2></div>
-        <p class="section-copy">Domyślne uruchomienie wybiera GUI w aktywnej sesji graficznej, a w terminalu przechodzi do TUI. Tryby można wymusić flagami.</p>
-      </div>
-      <div class="modes">
-        <article class="mode-card">
-          <span class="mode-label">GTK 3</span><h3>GUI</h3>
-          <p>Katalog, kategorie, wyszukiwarka, wybór wielu pakietów, postęp i logi. Instalacja używa <code>pkexec</code>.</p>
-          <pre class="command-box"><code>dinstall --gui</code></pre>
-        </article>
-        <article class="mode-card">
-          <span class="mode-label">CURSES</span><h3>TUI</h3>
-          <p>Lista bundli, wyszukiwarka, zaznaczanie pakietów spacją i instalacja Enter. Nawigacja strzałkami lub j/k.</p>
-          <pre class="command-box"><code>dinstall --cli
-dinstall --tui</code></pre>
-        </article>
-        <article class="mode-card">
-          <span class="mode-label">HEADLESS / SCRIPT</span><h3>CLI</h3>
-          <p>Nieinterakcyjne komendy do wyszukiwania, informacji i instalacji po nazwie pakietu.</p>
-          <pre class="command-box"><code>dinstall detect
-dinstall search dhcp
-dinstall info nginx
-dinstall install curl git</code></pre>
-        </article>
+      <div class="verify-bar">
+        <div><b>Weryfikacja:</b> pobierz plik i <code>SHA256SUMS.txt</code> do jednego katalogu, potem uruchom polecenie obok.</div>
+        <div class="copy-line"><code>sha256sum -c SHA256SUMS.txt --ignore-missing</code><button class="copy-btn" type="button" data-text="sha256sum -c SHA256SUMS.txt --ignore-missing">Kopiuj</button></div>
+        <div class="actions" style="margin:0"><a class="button" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt ↓</a><a class="button" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest">Wydanie v2.1.2 ↗</a></div>
       </div>
       <div class="command-row" style="margin-top:14px">
         <pre class="command-box"><code>dinstall --check-update
 dinstall --update
 dinstall --install-wizard
 dinstall --uninstall</code></pre>
-        <button class="button small" type="button" data-copy="mode-flags">Kopiuj flagi</button>
+        <button class="button small copy-btn" type="button" data-text="dinstall --check-update&#10;dinstall --update&#10;dinstall --install-wizard&#10;dinstall --uninstall">Kopiuj flagi</button>
       </div>
-      <pre id="mode-flags" hidden>dinstall --check-update
-dinstall --update
-dinstall --install-wizard
-dinstall --uninstall</pre>
     </section>
 
     <section class="section" id="managers">
       <div class="section-head">
-        <div><p class="eyebrow">03 · WYKRYWANIE</p><h2>Obsługiwane systemy i managerowie</h2></div>
+        <div><p class="eyebrow">02 · WYKRYWANIE</p><h2>Obsługiwane systemy i managerowie</h2></div>
         <p class="section-copy">Kod czyta <code>/etc/os-release</code> bez wykonywania go, mapuje rodzinę dystrybucji, a następnie wybiera dostępny backend. Jeżeli DNF i YUM są dostępne razem, preferowany jest DNF.</p>
       </div>
       <div class="matrix">
@@ -485,7 +482,7 @@ dinstall --uninstall</pre>
 
     <section class="section" id="bundles">
       <div class="section-head">
-        <div><p class="eyebrow">04 · ZESTAWY I KATALOG</p><h2>Profile wynikające z <code>bundles.json</code></h2></div>
+        <div><p class="eyebrow">03 · ZESTAWY I KATALOG</p><h2>Profile wynikające z <code>bundles.json</code></h2></div>
         <p class="section-copy">Pakiety są mapowane osobno na Debian/Ubuntu, Fedora/RHEL, Arch, openSUSE i mapę <code>default</code>. GUI korzysta dodatkowo z katalogu 15 aplikacji.</p>
       </div>
       <div class="bundle-grid">
@@ -500,7 +497,7 @@ dinstall --uninstall</pre>
 
     <section class="section">
       <div class="section-head">
-        <div><p class="eyebrow">05 · ARCHITEKTURA</p><h2>Jak dinstall przeprowadza operację</h2></div>
+        <div><p class="eyebrow">04 · ARCHITEKTURA</p><h2>Jak dinstall przeprowadza operację</h2></div>
         <p class="section-copy">Komendy są przekazywane jako listy argumentów do <code>subprocess.run</code>, bez <code>shell=True</code> i bez parsowania haseł z argumentów procesu.</p>
       </div>
       <div class="architecture">
@@ -514,7 +511,7 @@ dinstall --uninstall</pre>
 
     <section class="section" id="requirements">
       <div class="section-head">
-        <div><p class="eyebrow">06 · WYMAGANIA</p><h2>Minimalny runtime i zależności GUI</h2></div>
+        <div><p class="eyebrow">05 · WYMAGANIA</p><h2>Minimalny runtime i zależności GUI</h2></div>
       </div>
       <div class="modes">
         <article class="mode-card"><span class="mode-label">CORE</span><h3>Python 3.9+</h3><p>Wykrywanie systemu, adapter managera, raport instalacji. Rich jest opcjonalny.</p></article>
@@ -525,7 +522,7 @@ dinstall --uninstall</pre>
 
     <section class="section" id="faq">
       <div class="section-head">
-        <div><p class="eyebrow">07 · FAQ</p><h2>Najczęstsze problemy</h2></div>
+        <div><p class="eyebrow">06 · FAQ</p><h2>Najczęstsze problemy</h2></div>
       </div>
       <div class="faq">
         <details><summary>GUI nie uruchamia się przez SSH / bez DISPLAY</summary><p><code>--gui</code> i <code>--install-wizard</code> wymagają DISPLAY lub WAYLAND_DISPLAY. Na serwerze użyj <code>dinstall --cli</code> albo bezpośredniego polecenia, np. <code>dinstall install curl git</code>.</p></details>
@@ -556,18 +553,19 @@ dinstall --uninstall</pre>
       try { localStorage.setItem("dinstall-theme", next); } catch (_) {}
     });
 
-    document.querySelectorAll("[data-copy]").forEach((button) => {
+    document.querySelectorAll("[data-text]").forEach((button) => {
       button.addEventListener("click", async () => {
-        const source = document.getElementById(button.dataset.copy);
-        if (!source) return;
+        const isTerm = button.classList.contains("term-cmd");
+        const label = isTerm ? button.querySelector(".term-copy") : button;
+        const old = label.textContent;
         try {
-          await navigator.clipboard.writeText(source.textContent.trim());
-          const old = button.textContent;
-          button.textContent = "Skopiowano";
-          setTimeout(() => { button.textContent = old; }, 1400);
+          await navigator.clipboard.writeText(button.dataset.text);
+          label.textContent = "Skopiowano";
+          if (isTerm) button.classList.add("done");
         } catch (_) {
-          button.textContent = "Kopiowanie niedostępne";
+          label.textContent = "Zaznacz i skopiuj ręcznie";
         }
+        setTimeout(() => { label.textContent = old; button.classList.remove("done"); }, 1400);
       });
     });
   </script>
