@@ -9,6 +9,15 @@ Wszystkie istotne zmiany w projekcie **dinstall** są dokumentowane w tym pliku.
 - Aktualizacje Debian używają APT i prywatnego katalogu tymczasowego, a AppImage
   jest weryfikowany przed atomową podmianą.
 
+## [v2.1.3] — 2026-12-27
+
+> Wydanie głównie dokumentacyjne: aktualizacja strony projektu i faviconów. Kod aplikacji nie zmienił się funkcjonalnie względem v2.1.2 (podniesiono tylko numer wersji w paczkach).
+
+### Strona dokumentacji (`docs/index.html`)
+- Terminal wysunięty na pierwszy plan: pełna szerokość, pasek statusu, kolorowanie składni (komendy, podkomendy, flagi, argumenty) i kopiowanie komend jednym kliknięciem (`dinstall detect`, `dinstall search dns`, `dinstall install curl git`).
+- Cztery bloki trybów pracy — GTK GUI, TUI curses, CLI headless i AppImage — z komendą uruchomienia, przyciskiem pobierania i poleceniami weryfikacji SHA256 (`SHA256SUMS.txt`).
+- Pełny, odporny na cache zestaw faviconów: SVG, PNG 32×32, ICO 16/32 oraz Apple Touch Icon 180×180.
+
 ## [v2.1.2] — 2026-12-21
 
 ### RPM i wydanie

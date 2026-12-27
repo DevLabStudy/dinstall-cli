@@ -5,9 +5,9 @@ systemowymi menedżerami APT, DNF, YUM, Pacman i Zypper. W środowisku graficzny
 uruchamia nowoczesny interfejs GTK 3; w terminalu zachowuje dotychczasowe TUI
 i polecenia CLI. Strona projektu: <https://dinstall.devlabstudy.ovh/>.
 
-## Wydanie v2.1.2
+## Wydanie v2.1.3
 
-Wersja 2.1.2 dopracowuje pakiet RPM oraz jego instalację i usuwanie przez DNF.
+Wersja 2.1.3 dopracowuje pakiet RPM oraz jego instalację i usuwanie przez DNF.
 Workflow wydania przygotowuje `.rpm`, `.deb`, AppImage i `SHA256SUMS.txt`.
 Samoaktualizacja aplikacji obsługuje `.deb` i AppImage; pakiet RPM aktualizuje
 się przez DNF albo instalując nowszy plik RPM.
@@ -33,6 +33,7 @@ taga `v*` uruchamia buildy i publikację na GitHub Releases.
 
 ## Historia wersji (Changelog)
 
+- **v2.1.3** (2026-12-27): Głównie aktualizacja strony dokumentacji (terminal z kopiowaniem komend, bloki trybów) i pełny zestaw faviconów; bez zmian funkcjonalnych.
 - **v2.1.2** (2026-12-21): Pakiet RPM z obsługą DNF, kompletne zależności GUI oraz poprawka brakującego modułu aktualizacji w pakietach `.deb` i AppImage.
 - **v2.1.0** (2026-12-13): System automatycznych aktualizacji (Self-Update) w CLI (`--check-update`, `--update`) i GUI (baner powiadomień, „Co nowego?”, „Aktualizuj teraz”) z weryfikacją SHA256.
 - **v2.0.6** (2026-12-13): Nowoczesny ciemny motyw GTK 3 (`#090d16` / `#131c2e` / `#4ade80`), naprawa wyszukiwarki GUI (katalog, bundle, asynchroniczne `apt-cache search`), ikona czyszczenia pola oraz badge `APT` / `BUNDLE` / `ZAINSTALOWANO`.
@@ -169,7 +170,7 @@ z Pythonem 3.9 lub nowszym):
 sudo dnf install rpm-build desktop-file-utils python3 tar gzip
 ./packaging/rpm/build-rpm.sh
 cd dist
-sudo dnf install ./dinstall-2.1.2-*.noarch.rpm
+sudo dnf install ./dinstall-2.1.3-*.noarch.rpm
 ```
 
 Alternatywnie, ze skomitowanych źródeł można wykonać build bezpośrednio przez
@@ -177,9 +178,9 @@ Alternatywnie, ze skomitowanych źródeł można wykonać build bezpośrednio pr
 
 ```bash
 mkdir -p ~/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
-git archive --format=tar.gz --prefix=dinstall-2.1.2/ HEAD > ~/rpmbuild/SOURCES/dinstall-2.1.2.tar.gz
+git archive --format=tar.gz --prefix=dinstall-2.1.3/ HEAD > ~/rpmbuild/SOURCES/dinstall-2.1.2.tar.gz
 rpmbuild -ba packaging/rpm/dinstall.spec
-sudo dnf install ~/rpmbuild/RPMS/noarch/dinstall-2.1.2-*.noarch.rpm
+sudo dnf install ~/rpmbuild/RPMS/noarch/dinstall-2.1.3-*.noarch.rpm
 ```
 
 RPM jest pakietem `noarch`; DNF rozwiązuje zależności Pythona, GTK 3 i
@@ -204,11 +205,11 @@ Workflow można też uruchomić ręcznie, podając istniejący tag; release zawi
 
 Artefakty pojawią się w `dist/`:
 
-- `dinstall_2.1.2_all.deb` — wersjonowany pakiet,
+- `dinstall_2.1.3_all.deb` — wersjonowany pakiet,
 - `dinstall_amd64.deb` — paczka dla użytkowników Debiana/Ubuntu,
 - `dinstall_latest_all.deb` — zgodna wstecz nazwa dla instalatora,
 - `dinstall-x86_64.AppImage` i `dinstall-x86_64.AppImage.sha256`.
-- `dinstall-2.1.2-*.noarch.rpm` — pakiet RPM zbudowany na danej dystrybucji.
+- `dinstall-2.1.3-*.noarch.rpm` — pakiet RPM zbudowany na danej dystrybucji.
 
 Pakiet `.deb` dołącza moduł GTK, kreator, katalog aplikacji, ikonę SVG oraz
 zależności GUI. Plik `packaging/dinstall.desktop` uruchamia `dinstall --gui`

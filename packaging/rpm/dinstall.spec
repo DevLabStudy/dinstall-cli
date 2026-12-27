@@ -1,5 +1,5 @@
 Name:           dinstall
-Version:        2.1.2
+Version:        2.1.3
 Release:        1%{?dist}
 Summary:        Lightweight cross-distribution package installer
 License:        LicenseRef-DSAL-MOD-1.0
@@ -47,6 +47,9 @@ install -Dm644 packaging/dinstall.svg \
 %{_datadir}/icons/hicolor/scalable/apps/dinstall.svg
 
 %changelog
+* Sun Dec 27 2026 DevLabStudy <devlabstudy@devlabstudy.ovh> - 2.1.3-1
+- Documentation site redesign and full favicon set; no functional changes
+
 * Mon Dec 21 2026 DevLabStudy <devlabstudy@devlabstudy.ovh> - 2.1.2-1
 - Package RPM dependencies and integrate with DNF-managed installation.
 

@@ -24,7 +24,7 @@ except ImportError:
 
 
 MANAGERS = ("apt", "dnf", "yum", "pacman", "zypper")
-VERSION = "2.1.2"
+VERSION = "2.1.3"
 
 
 def configure_portable_data_dir(appimage_path: Optional[str]) -> Path:

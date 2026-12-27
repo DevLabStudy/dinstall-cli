@@ -1,3 +1,9 @@
+dinstall (2.1.3-1) unstable; urgency=medium
+
+  * Documentation site redesign and full favicon set; no functional changes.
+
+ -- DevLabStudy <devlabstudy@devlabstudy.ovh>  Sun, 27 Dec 2026 14:40:00 +0000
+
 dinstall (2.1.2-1) unstable; urgency=medium
 
   * Complete RPM packaging and include the updater in release packages.
