@@ -12,6 +12,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://dinstall.devlabstudy.ovh/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
   <title>dinstall 2.1.2 — GUI, TUI i CLI dla Linuxa</title>
   <script>
     try {
@@ -341,6 +342,25 @@
     @media (max-width: 980px) { .hero-top, .verify-bar { grid-template-columns: 1fr; } .mode-blocks { grid-template-columns: 1fr; } }
     @media (max-width: 540px) { .hero.hero-cli { padding: 18px 14px; } .term-body { font-size: .8rem; padding: 12px 8px; } .term-copy { display: none; } .copy-line, .sha { flex-wrap: wrap; } .mode-block { padding: 16px; } }
 
+
+    /* --- dinstall: terminal i bloki trybów, dopracowanie --- */
+    .tok-cmd { color: #4ade80; font-weight: 700; }
+    .tok-sub { color: #67e8f9; }
+    .tok-flag { color: #fbbf24; }
+    .tok-arg { color: #f0abfc; }
+    .term-body .output { color: #7fa592; border-left: 2px solid rgba(74,222,128,.25); padding-left: 12px; }
+    .term-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 9px 16px; border-top: 1px solid rgba(255,255,255,.08); background: rgba(74,222,128,.09); color: #9fd9b6; font: .7rem "JetBrains Mono", monospace; }
+    .term-status .led { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; }
+    .term-status-right { margin-left: auto; color: #6f9a85; }
+    .terminal-xl::after { content: ""; }
+    .mode-blocks { gap: 18px; }
+    .mode-block { gap: 14px; padding: 26px; background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 6%, var(--surface)), var(--surface) 140px); transition: transform .22s ease, box-shadow .22s ease; }
+    .mode-block header { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .mode-block h3 { letter-spacing: -.03em; }
+    .mode-tag { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .mode-block .actions .button.primary { box-shadow: 0 8px 22px -10px var(--accent); }
+    .sha { border-style: dashed; border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); }
+    @media (hover: hover) { .mode-block:hover { transform: translateY(-3px); box-shadow: 0 28px 60px -30px color-mix(in srgb, var(--accent) 55%, #000); } }
   </style>
 </head>
 <body>
@@ -387,13 +407,14 @@
           <span class="terminal-label">dinstall 2.1.2 · kliknij komendę, by skopiować</span>
         </div>
         <div class="term-body">
-          <button class="term-cmd" type="button" data-text="dinstall detect"><span class="prompt">$</span> dinstall detect <span class="term-copy">kopiuj</span></button>
+          <button class="term-cmd" type="button" data-text="dinstall detect"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">detect</span> <span class="term-copy">kopiuj</span></button>
           <div class="output">Wykryto: Debian GNU/Linux 12 (apt).</div>
-          <button class="term-cmd" type="button" data-text="dinstall search dns"><span class="prompt">$</span> dinstall search dns <span class="term-copy">kopiuj</span></button>
+          <button class="term-cmd" type="button" data-text="dinstall search dns"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">search</span> <span class="tok-arg">dns</span><span class="term-copy">kopiuj</span></button>
           <div class="output">bind9       nie      DNS server<br>dnsutils    nie      Clients provided with BIND</div>
-          <button class="term-cmd" type="button" data-text="dinstall install curl git"><span class="prompt">$</span> dinstall install curl git <span class="term-copy">kopiuj</span></button>
+          <button class="term-cmd" type="button" data-text="dinstall install curl git"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">install</span> <span class="tok-arg">curl</span> <span class="tok-arg">git</span><span class="term-copy">kopiuj</span></button>
           <div class="output">[1/2] curl — already installed<br>[2/2] git — installed<br>Raport: 1 installed, 0 errors</div>
         </div>
+        <div class="term-status" role="status"><span class="led"></span><span>apt</span><span>Debian 12</span><span>python 3.9+</span><span class="term-status-right">exit 0 · UTF-8</span></div>
       </div>
     </section>
 
@@ -413,7 +434,7 @@
         <article class="mode-block">
           <header><span class="mode-tag">GTK 3</span><h3>GUI</h3></header>
           <p>Katalog, kategorie, wyszukiwarka, wielokrotny wybór, postęp i logi. Instalacja przez <code>pkexec</code>.</p>
-          <div class="copy-line"><code>dinstall --gui</code><button class="copy-btn" type="button" data-text="dinstall --gui">Kopiuj</button></div>
+          <div class="copy-line"><code><span class="tok-cmd">dinstall</span> <span class="tok-flag">--gui</span></code><button class="copy-btn" type="button" data-text="dinstall --gui">Kopiuj</button></div>
           <div class="pkg"><span class="package-name">dinstall_amd64.deb</span><span class="muted">Debian · Ubuntu · DevLabOS</span></div>
           <div class="copy-line"><code>sudo apt install ./dinstall_amd64.deb</code><button class="copy-btn" type="button" data-text="sudo apt install ./dinstall_amd64.deb">Kopiuj</button></div>
           <div class="sha"><span>SHA256</span><code>sha256sum dinstall_amd64.deb</code><button class="copy-btn" type="button" data-text="sha256sum dinstall_amd64.deb">Kopiuj</button></div>
@@ -422,7 +443,7 @@
         <article class="mode-block">
           <header><span class="mode-tag">CURSES</span><h3>TUI</h3></header>
           <p>Lista zestawów, wyszukiwarka, zaznaczanie spacją i instalacja Enterem. Nawigacja strzałkami lub j/k.</p>
-          <div class="copy-line"><code>dinstall --tui</code><button class="copy-btn" type="button" data-text="dinstall --tui">Kopiuj</button></div>
+          <div class="copy-line"><code><span class="tok-cmd">dinstall</span> <span class="tok-flag">--tui</span></code><button class="copy-btn" type="button" data-text="dinstall --tui">Kopiuj</button></div>
           <div class="pkg"><span class="package-name">dinstall-2.1.2-1.fc45.noarch.rpm</span><span class="muted">Fedora · dystrybucje RPM</span></div>
           <div class="copy-line"><code>sudo dnf install ./dinstall-2.1.2-*.noarch.rpm</code><button class="copy-btn" type="button" data-text="sudo dnf install ./dinstall-2.1.2-*.noarch.rpm">Kopiuj</button></div>
           <div class="sha"><span>SHA256</span><code>sha256sum -c SHA256SUMS.txt --ignore-missing</code><button class="copy-btn" type="button" data-text="sha256sum -c SHA256SUMS.txt --ignore-missing">Kopiuj</button></div>
@@ -431,7 +452,7 @@
         <article class="mode-block">
           <header><span class="mode-tag">HEADLESS</span><h3>CLI</h3></header>
           <p>Nieinteraktywne polecenia do skryptów i serwerów bez DISPLAY: wykrywanie, wyszukiwanie, informacje i instalacja.</p>
-          <div class="copy-line"><code>dinstall info nginx</code><button class="copy-btn" type="button" data-text="dinstall info nginx">Kopiuj</button></div>
+          <div class="copy-line"><code><span class="tok-cmd">dinstall</span> <span class="tok-sub">info</span> <span class="tok-arg">nginx</span></code><button class="copy-btn" type="button" data-text="dinstall info nginx">Kopiuj</button></div>
           <div class="pkg"><span class="package-name">install.sh</span><span class="muted">Debian/Ubuntu → .deb, reszta → ~/.local</span></div>
           <div class="copy-line"><code>curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; less install.sh &amp;&amp; bash install.sh</code><button class="copy-btn" type="button" data-text="curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; less install.sh &amp;&amp; bash install.sh">Kopiuj</button></div>
           <div class="sha"><span>SHA256</span><code>sha256sum install.sh</code><button class="copy-btn" type="button" data-text="sha256sum install.sh">Kopiuj</button></div>
