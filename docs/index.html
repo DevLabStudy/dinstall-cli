@@ -16,7 +16,7 @@
   <meta name="twitter:image" content="https://www.devlabstudy.ovh/assets/images/social-preview.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="design-system.css?v=5">
   <link rel="canonical" href="https://dinstall.devlabstudy.ovh/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
@@ -210,13 +210,7 @@
     .di-mode-panel { display: none; margin-top: 14px; }
     .di-mode-panel.is-active { display: block; }
     .site-header { display: none; }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      min-height: 68px;
-    }
+    
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 760; letter-spacing: -.02em; }
     .brand-mark {
       width: 32px;
@@ -228,26 +222,21 @@
       color: var(--accent-ink);
       font: 800 .74rem "JetBrains Mono", monospace;
     }
-    .nav-links, .nav-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .nav-links a {
-      padding: 8px 10px;
-      border-radius: 8px;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-    .nav-links a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 5%, transparent); }
+    
+    
+    
     .theme-button {
       width: 38px;
       height: 38px;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 4px;
       background: var(--surface);
       color: var(--text);
       cursor: pointer;
     }
 
     main { padding: 42px 0 80px; }
-    section { scroll-margin-top: 96px; }
+    section { scroll-margin-top: 56px; }
     .section { padding-top: 72px; }
     .section-head {
       display: flex;
@@ -290,7 +279,7 @@
       min-height: 28px;
       padding: 4px 9px;
       border: 1px solid var(--line);
-      border-radius: 999px;
+      border-radius: 2px;
       color: var(--muted);
       background: color-mix(in srgb, var(--surface) 75%, transparent);
       font: 700 .68rem "JetBrains Mono", monospace;
@@ -305,7 +294,7 @@
       min-height: 43px;
       padding: 9px 15px;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 4px;
       background: var(--surface);
       color: var(--text);
       font-weight: 650;
@@ -366,7 +355,7 @@
     .download-card p, .card p { color: var(--muted); }
     .download-card .actions { margin-top: auto; padding-top: 22px; }
     .package-name { color: var(--accent); font: .76rem "JetBrains Mono", monospace; overflow-wrap: anywhere; }
-    .command-box { overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-code); color: #d7fbe5; }
+    .command-box { overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-code); color: #d7fbe5; }
     .command-box code { white-space: pre; }
     .command-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
 
@@ -389,12 +378,12 @@
     .bundle-card code { display: block; color: var(--accent); font-size: .72rem; overflow-wrap: anywhere; }
 
     .architecture { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-    .arch-step { position: relative; padding: 20px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .arch-step { position: relative; padding: 20px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
     .arch-step b { display: block; color: var(--accent); font: 700 .7rem "JetBrains Mono", monospace; }
     .arch-step span { display: block; margin-top: 8px; font-size: .86rem; }
 
     .faq { display: grid; gap: 10px; }
-    .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 16px 18px; }
+    .faq details { border: 1px solid var(--line); border-radius: 4px; background: var(--surface); padding: 16px 18px; }
     .faq summary { cursor: pointer; font-weight: 650; }
     .faq p { margin: 12px 0 0; color: var(--muted); }
 
@@ -405,7 +394,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       .button:hover { transform: translateY(-2px); opacity: .92; border-color: var(--accent); }
-      .nav-links a:hover { transform: translateY(-1px); }
+      
     }
     @media (max-width: 980px) {
       .hero { grid-template-columns: 1fr; }
@@ -416,10 +405,8 @@
       .architecture { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 760px) {
-      .nav { align-items: flex-start; padding: 12px 0; flex-wrap: wrap; }
-      .nav-links { width: 100%; order: 3; }
-      .nav-actions { margin-left: auto; }
-      .nav-links a { padding: 6px 8px; font-size: .82rem; }
+      
+                  
       .download-grid { grid-template-columns: 1fr; }
       .container { width: min(calc(100% - 28px), var(--max)); }
     }
@@ -450,7 +437,7 @@
     .term-body .output { margin: 2px 0 18px 22px; overflow-x: auto; white-space: nowrap; }
     .term-cmd { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #d7fbe5; font: inherit; text-align: left; cursor: pointer; }
     .term-cmd:hover, .term-cmd:focus-visible { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: rgba(255,255,255,.04); }
-    .term-copy { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(255,255,255,.15); border-radius: 999px; color: #8aab98; font-size: .66rem; text-transform: uppercase; }
+    .term-copy { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(255,255,255,.15); border-radius: 2px; color: #8aab98; font-size: .66rem; text-transform: uppercase; }
     .term-cmd.done .term-copy { color: var(--accent); border-color: var(--accent); }
     .mode-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .mode-block { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
@@ -459,7 +446,7 @@
     .mode-block p { margin: 0; color: var(--muted); font-size: .92rem; }
     .mode-tag { padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: 6px; color: var(--accent); font: 700 .66rem "JetBrains Mono", monospace; }
     .pkg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 4px; }
-    .copy-line, .sha { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-code); color: #d7fbe5; }
+    .copy-line, .sha { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-code); color: #d7fbe5; }
     .copy-line code, .sha code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: .8rem; }
     .sha > span { color: var(--amber); font: 700 .62rem "JetBrains Mono", monospace; }
     .copy-btn { flex: none; min-height: 30px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(255,255,255,.06); color: inherit; font-size: .74rem; font-weight: 650; cursor: pointer; }
@@ -485,9 +472,9 @@
     .mode-block header { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
     .mode-block h3 { letter-spacing: -.03em; }
     .mode-tag { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-    .mode-block .actions .button.primary { box-shadow: 0 8px 22px -10px var(--accent); }
+    
     .sha { border-style: dashed; border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); }
-    @media (hover: hover) { .mode-block:hover { transform: translateY(-3px); box-shadow: 0 28px 60px -30px color-mix(in srgb, var(--accent) 55%, #000); } }
+    @media (hover: hover) { .mode-block:hover { border-color: var(--line-strong); } }
       .mode-blocks, .bundle-grid, .modes { align-items: stretch; } .mode-block, .bundle-card, .mode-card { height: 100%; display: flex; flex-direction: column; } .mode-block .actions { margin-top: auto; }
   </style>
 </head>
