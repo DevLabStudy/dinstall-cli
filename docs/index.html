@@ -17,12 +17,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="design-system.css?v=3">
+  <link rel="stylesheet" href="design-system.css?v=5">
   <link rel="canonical" href="https://dinstall.devlabstudy.ovh/">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
-  <link rel="shortcut icon" href="/favicon.ico?v=4">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=5">
+  <link rel="shortcut icon" href="/favicon.ico?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=5">
   <title>dinstall 2.1.3 — GUI, TUI i CLI dla Linuxa</title>
   <script>
     try {
@@ -32,67 +32,184 @@
   </script>
   <style>
     :root {
-      --bg: #090B10;
-      --surface: #10141D;
-      --surface-2: #151B27;
-      --surface-code: #070A10;
-      --text: #F1F5F9;
-      --muted: #94A3B8;
+      --bg: #0C0F14;
+      --surface: #12161E;
+      --surface-2: #181D27;
+      --surface-code: #090C10;
+      --text: #E6EAEF;
+      --muted: #8E98A8;
       --line: rgba(255, 255, 255, 0.08);
-      --accent: #22D3EE;
-      --accent-strong: #34D399;
-      --accent-ink: #051318;
-      --amber: #FBBF24;
-      --radius: 16px;
-      --radius-lg: 24px;
-      --shadow: 0 24px 60px -38px rgba(0, 0, 0, .85);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --accent: #3898B8;
+      --accent-strong: #3AA675;
+      --accent-ink: #081318;
+      --amber: #C78D32;
+      --radius: 6px;
+      --radius-lg: 6px;
+      --shadow: none;
       --max: 1180px;
     }
 
     html[data-theme="light"] {
-      --bg: #f7f6f3;
-      --surface: #ffffff;
-      --surface-2: #f0f5f1;
-      --surface-code: #102019;
-      --text: #19211d;
-      --muted: #5d6c65;
-      --line: #dce5de;
-      --accent: #138a52;
-      --accent-strong: #0f7c49;
-      --accent-ink: #ffffff;
-      --amber: #a85d08;
-      --shadow: 0 22px 48px -36px rgba(12, 42, 25, .45);
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --surface-2: #ECEFF4;
+      --surface-code: #11151C;
+      --text: #14181F;
+      --muted: #525C6B;
+      --line: rgba(0, 0, 0, 0.09);
+      --line-strong: rgba(0, 0, 0, 0.18);
+      --accent: #0E6D8C;
+      --accent-strong: #167D50;
+      --accent-ink: #FFFFFF;
+      --amber: #A86812;
+      --shadow: none;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 56px; }
     body {
       margin: 0;
       overflow-x: clip;
-      background:
-        radial-gradient(circle at 50% -15%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 36rem),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      line-height: 1.65;
+      font-family: "IBM Plex Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button, input, select { font: inherit; }
     img { max-width: 100%; height: auto; display: block; }
-    code, pre, .mono { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    .container { width: min(calc(100% - 40px), var(--max)); margin-inline: auto; }
+    code, pre, .mono { font-family: "JetBrains Mono", Consolas, monospace; font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+    .container { width: min(calc(100% - 36px), var(--max)); margin-inline: auto; }
     .muted { color: var(--muted); }
 
-    .site-header {
+    /* tmux-style Top Bar (38px) */
+    .tmux-bar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(14px);
+      z-index: 40;
+      height: 38px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line-strong);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
     }
+    .tmux-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tmux-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .tmux-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tmux-eco-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 230px;
+      padding: 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 60;
+    }
+    .tmux-eco-menu.open { display: flex; }
+    .tmux-eco-menu a {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 3px;
+      color: var(--muted);
+    }
+    .tmux-eco-menu a:hover { background: var(--surface-2); color: var(--accent); }
+    .tmux-wins {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tmux-wins::-webkit-scrollbar { display: none; }
+    .tmux-win {
+      padding: 3px 8px;
+      border-radius: 3px;
+      color: var(--muted);
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tmux-win:hover { color: var(--text); background: var(--surface-2); }
+    .tmux-win.is-active { color: var(--accent); border-color: var(--line-strong); background: var(--surface-2); }
+
+    /* Man-page Open Hero & Interactive Mode Tabs */
+    .di-man-hero {
+      padding: 12px 0 36px;
+      border-bottom: 1px solid var(--line);
+    }
+    .di-man-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .di-man-head h1 {
+      margin: 6px 0 10px;
+      font-size: clamp(2.4rem, 5.2vw, 4rem);
+      letter-spacing: -0.05em;
+      line-height: 0.98;
+    }
+    .di-man-head h1 span { color: var(--accent); }
+    .di-mode-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin: 22px 0 0;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+    .di-mode-tab {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .di-mode-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .di-mode-panel { display: none; margin-top: 14px; }
+    .di-mode-panel.is-active { display: block; }
+    .site-header { display: none; }
     .nav {
       display: flex;
       align-items: center;
@@ -375,61 +492,118 @@
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true" style="background:var(--surface);border:1px solid var(--line);color:var(--accent)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4.5V14.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M8 11L12 15L16 11" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5V18C5 19.1 5.9 20 7 20H17C18.1 20 19 19.1 19 18V15.5" stroke="#34D399" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>dinstall</span></a>
-      <nav class="nav-links" aria-label="Nawigacja dinstall">
-        <a href="#download">Tryby i pobieranie</a>
-        <a href="#managers">Managerowie</a>
-        <a href="#bundles">Zestawy</a>
-        <a href="#faq">FAQ</a>
+  <header class="tmux-bar">
+    <div class="container tmux-inner">
+      <div class="tmux-left">
+        <button type="button" class="tmux-crumb" id="tmuxEcoBtn" aria-expanded="false" aria-controls="tmuxEcoMenu">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 4.5V14.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M8 11L12 15L16 11" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15.5V18C5 19.1 5.9 20 7 20H17C18.1 20 19 19.1 19 18V15.5" stroke="#3AA675" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>devlabstudy / dinstall v2.1.3 ▾</span>
+        </button>
+        <div class="tmux-eco-menu" id="tmuxEcoMenu" role="menu">
+          <a href="https://www.devlabstudy.ovh" role="menuitem"><span>DevLabStudy.ovh</span><span>↗</span></a>
+          <a href="https://networks.devlabstudy.ovh" role="menuitem"><span>networks.devlabstudy.ovh</span><span>↗</span></a>
+          <a href="https://devlabos.devlabstudy.ovh" role="menuitem"><span>devlabos.devlabstudy.ovh</span><span>↗</span></a>
+        </div>
+      </div>
+
+      <nav class="tmux-wins" aria-label="Okna dokumentacji dinstall">
+        <a class="tmux-win is-active" href="#top">[0] przegląd</a>
+        <a class="tmux-win" href="#download">[1] tryby</a>
+        <a class="tmux-win" href="#managers">[2] managerowie</a>
+        <a class="tmux-win" href="#bundles">[3] zestawy</a>
+        <a class="tmux-win" href="#faq">[4] faq</a>
       </nav>
+
       <div class="nav-actions">
-        <button class="theme-button" id="theme-toggle" type="button" aria-label="Przełącz motyw">◐</button>
-        <a class="button small" href="https://www.devlabstudy.ovh">DevLabStudy ↗</a>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Przełącz motyw" style="width:28px;height:26px;border-radius:3px">◐</button>
       </div>
     </div>
   </header>
 
   <main id="top" class="container">
-    <section class="hero hero-cli ds-hero-bg">
-      <div class="hero-top">
+    <section class="di-man-hero">
+      <div class="di-man-head">
         <div>
-          <p class="eyebrow">STABLE RELEASE · v2.1.3</p>
+          <p class="eyebrow">MAN(1) · PACKAGE RUNNER · v2.1.3</p>
           <h1>dinstall<span>_</span></h1>
-          <p class="hero-copy">Jeden interfejs do wyszukiwania, sprawdzania i instalowania pakietów przez natywny menedżer systemu. GTK GUI, TUI curses, CLI headless i przenośny AppImage.</p>
+          <p class="hero-copy" style="margin:0">Jeden interfejs do wyszukiwania, sprawdzania i instalowania pakietów przez natywny menedżer systemu (APT, DNF, YUM, Pacman, Zypper).</p>
         </div>
-        <div class="hero-side">
-          <div class="hero-badges">
-            <span class="badge stable">v2.1.3 stable</span>
-            <span class="badge">Python 3.9+</span>
-            <span class="badge">5 managerów</span>
-            <span class="badge">DEB · RPM · AppImage</span>
-          </div>
-          <div class="actions">
-            <a class="button primary" href="#download">Wybierz tryb ↓</a>
-            <a class="button" href="https://github.com/DevLabStudy/dinstall-cli" target="_blank" rel="noopener">Kod źródłowy ↗</a>
-          </div>
+        <div class="actions" style="margin:0">
+          <a class="button primary" href="#download">Pobierz / Zainstaluj ↓</a>
+          <a class="button" href="https://github.com/DevLabStudy/dinstall-cli" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
       </div>
-      <div class="copy-line" style="margin-top:20px;background:var(--surface-code);border:1px solid rgba(34,211,238,.28)">
+
+      <div class="copy-line" style="background:var(--surface-code);border:1px solid var(--line-strong);border-radius:4px">
         <code><span class="prompt">$</span> curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; bash install.sh</code>
         <button class="copy-btn" type="button" data-text="curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh && bash install.sh">Kopiuj</button>
       </div>
-      <div class="terminal terminal-xl" aria-label="Interaktywny terminal — kliknij komendę, aby skopiować">
-        <div class="terminal-bar">
-          <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
-          <span class="terminal-label">dinstall 2.1.3 · kliknij komendę, by skopiować</span>
+
+      <div class="di-mode-tabs" role="tablist" aria-label="Podgląd trybu dinstall">
+        <button type="button" class="di-mode-tab is-active" data-mode="cli" role="tab" aria-selected="true">CLI (headless)</button>
+        <button type="button" class="di-mode-tab" data-mode="tui" role="tab" aria-selected="false">TUI (curses)</button>
+        <button type="button" class="di-mode-tab" data-mode="gtk" role="tab" aria-selected="false">GTK 3 (GUI)</button>
+        <button type="button" class="di-mode-tab" data-mode="appimage" role="tab" aria-selected="false">AppImage (portable)</button>
+      </div>
+
+      <div class="di-mode-panel is-active" data-panel="cli">
+        <div class="terminal terminal-xl" aria-label="Terminal TTY dinstall CLI">
+          <div class="terminal-bar" style="justify-content:space-between">
+            <span class="terminal-label">tty1 · dinstall 2.1.3 · cli headless</span>
+            <span class="terminal-label" style="color:var(--accent-strong)">exit 0 · UTF-8</span>
+          </div>
+          <div class="term-body">
+            <button class="term-cmd" type="button" data-text="dinstall detect"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">detect</span> <span class="term-copy">kopiuj</span></button>
+            <div class="output">Wykryto: Debian GNU/Linux 12 (apt).</div>
+            <button class="term-cmd" type="button" data-text="dinstall search dns"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">search</span> <span class="tok-arg">dns</span><span class="term-copy">kopiuj</span></button>
+            <div class="output">bind9       nie      DNS server<br>dnsutils    nie      Clients provided with BIND</div>
+            <button class="term-cmd" type="button" data-text="dinstall install curl git"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">install</span> <span class="tok-arg">curl</span> <span class="tok-arg">git</span><span class="term-copy">kopiuj</span></button>
+            <div class="output">[1/2] curl — already installed<br>[2/2] git — installed<br>Raport: 1 installed, 0 errors</div>
+          </div>
+          <div class="term-status" role="status"><span>apt</span><span>Debian 12</span><span>python 3.9+</span><span class="term-status-right">NO DISPLAY REQUIRED</span></div>
         </div>
-        <div class="term-body">
-          <button class="term-cmd" type="button" data-text="dinstall detect"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">detect</span> <span class="term-copy">kopiuj</span></button>
-          <div class="output">Wykryto: Debian GNU/Linux 12 (apt).</div>
-          <button class="term-cmd" type="button" data-text="dinstall search dns"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">search</span> <span class="tok-arg">dns</span><span class="term-copy">kopiuj</span></button>
-          <div class="output">bind9       nie      DNS server<br>dnsutils    nie      Clients provided with BIND</div>
-          <button class="term-cmd" type="button" data-text="dinstall install curl git"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">install</span> <span class="tok-arg">curl</span> <span class="tok-arg">git</span><span class="term-copy">kopiuj</span></button>
-          <div class="output">[1/2] curl — already installed<br>[2/2] git — installed<br>Raport: 1 installed, 0 errors</div>
+      </div>
+
+      <div class="di-mode-panel" data-panel="tui">
+        <div class="terminal terminal-xl" aria-label="Podgląd dinstall TUI">
+          <div class="terminal-bar" style="justify-content:space-between">
+            <span class="terminal-label">tty2 · dinstall --tui · curses</span>
+            <span class="terminal-label" style="color:var(--accent)">SPACE: zaznacz · ENTER: instaluj</span>
+          </div>
+          <div class="term-body">
+            <button class="term-cmd" type="button" data-text="dinstall --tui"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">--tui</span> <span class="term-copy">kopiuj</span></button>
+            <div class="output">┌─ dinstall TUI v2.1.3 (apt) ─────────────────────────────┐<br>│ [x] network-diagnostics   tcpdump, mtr, nmap, ethtool  │<br>│ [x] dns-server            bind9, dnsutils              │<br>│ [ ] web-server            nginx, curl, certbot         │<br>└─ j/k: nawigacja · /: szukaj · q: wyjście ──────────────┘</div>
+          </div>
+          <div class="term-status" role="status"><span>curses</span><span>SSH / TTY friendly</span><span class="term-status-right">exit 0</span></div>
         </div>
-        <div class="term-status" role="status"><span class="led"></span><span>apt</span><span>Debian 12</span><span>python 3.9+</span><span class="term-status-right">exit 0 · UTF-8</span></div>
+      </div>
+
+      <div class="di-mode-panel" data-panel="gtk">
+        <div class="terminal terminal-xl" aria-label="Podgląd dinstall GTK 3">
+          <div class="terminal-bar" style="justify-content:space-between">
+            <span class="terminal-label">wayland/x11 · dinstall --gui · GTK 3 + pkexec</span>
+            <span class="terminal-label" style="color:var(--accent)">15 aplikacji · 5 kategorii</span>
+          </div>
+          <div class="term-body">
+            <button class="term-cmd" type="button" data-text="dinstall --gui"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">--gui</span> <span class="term-copy">kopiuj</span></button>
+            <div class="output">• Katalog graficzny (Git, BIND, Nginx, Nmap, tcpdump, VLC, GIMP, Timeshift)<br>• Wielokrotny wybór, pasek postępu i log na żywo<br>• Autoryzacja systemowa przez PolicyKit (pkexec)</div>
+          </div>
+          <div class="term-status" role="status"><span>PyGObject</span><span>gir1.2-gtk-3.0</span><span class="term-status-right">DEB / RPM</span></div>
+        </div>
+      </div>
+
+      <div class="di-mode-panel" data-panel="appimage">
+        <div class="terminal terminal-xl" aria-label="Podgląd dinstall AppImage">
+          <div class="terminal-bar" style="justify-content:space-between">
+            <span class="terminal-label">portable · dinstall-x86_64.AppImage</span>
+            <span class="terminal-label" style="color:var(--accent-strong)">SHA256 verified</span>
+          </div>
+          <div class="term-body">
+            <button class="term-cmd" type="button" data-text="chmod +x dinstall-x86_64.AppImage && ./dinstall-x86_64.AppImage"><span class="prompt">$</span> <span class="tok-cmd">chmod +x</span> dinstall-x86_64.AppImage &amp;&amp; <span class="tok-sub">./dinstall-x86_64.AppImage</span> <span class="term-copy">kopiuj</span></button>
+            <div class="output">Tryb przenośny z kreatorem (--install-wizard).<br>Dane trafiają do dinstall-data/ obok pliku lub ~/.config/dinstall/.</div>
+          </div>
+          <div class="term-status" role="status"><span>x86_64</span><span>self-update</span><span class="term-status-right">zero root install</span></div>
+        </div>
       </div>
     </section>
 
@@ -602,6 +776,37 @@ dinstall --uninstall</code></pre>
           label.textContent = "Zaznacz i skopiuj ręcznie";
         }
         setTimeout(() => { label.textContent = old; button.classList.remove("done"); }, 1400);
+      });
+    });
+    const tmuxEcoBtn = document.getElementById("tmuxEcoBtn");
+    const tmuxEcoMenu = document.getElementById("tmuxEcoMenu");
+    if (tmuxEcoBtn && tmuxEcoMenu) {
+      tmuxEcoBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = tmuxEcoMenu.classList.toggle("open");
+        tmuxEcoBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", () => tmuxEcoMenu.classList.remove("open"));
+    }
+
+    document.querySelectorAll(".tmux-win").forEach((win) => {
+      win.addEventListener("click", () => {
+        document.querySelectorAll(".tmux-win").forEach((w) => w.classList.remove("is-active"));
+        win.classList.add("is-active");
+      });
+    });
+
+    document.querySelectorAll(".di-mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mode = tab.dataset.mode;
+        document.querySelectorAll(".di-mode-tab").forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".di-mode-panel").forEach((p) => {
+          p.classList.toggle("is-active", p.dataset.panel === mode);
+        });
       });
     });
   </script>
