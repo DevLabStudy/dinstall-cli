@@ -16,7 +16,7 @@
   <meta name="twitter:image" content="https://www.devlabstudy.ovh/assets/images/social-preview.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="design-system.css?v=6">
   <link rel="canonical" href="https://dinstall.devlabstudy.ovh/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
@@ -484,6 +484,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link sr-only" href="#top">Przejdź do treści</a>
   <header class="tmux-bar">
     <div class="container tmux-inner">
       <div class="tmux-left">
@@ -507,7 +508,7 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-button" id="theme-toggle" type="button" aria-label="Przełącz motyw" style="width:28px;height:26px;border-radius:3px">◐</button>
+        <button class="theme-button" id="theme-toggle" type="button" aria-label="Przełącz motyw" aria-pressed="false" style="width:28px;height:26px;border-radius:3px">◐</button>
       </div>
     </div>
   </header>
@@ -532,13 +533,13 @@
       </div>
 
       <div class="di-mode-tabs" role="tablist" aria-label="Podgląd trybu dinstall">
-        <button type="button" class="di-mode-tab is-active" data-mode="cli" role="tab" aria-selected="true">CLI (headless)</button>
-        <button type="button" class="di-mode-tab" data-mode="tui" role="tab" aria-selected="false">TUI (curses)</button>
-        <button type="button" class="di-mode-tab" data-mode="gtk" role="tab" aria-selected="false">GTK 3 (GUI)</button>
-        <button type="button" class="di-mode-tab" data-mode="appimage" role="tab" aria-selected="false">AppImage (portable)</button>
+        <button type="button" class="di-mode-tab is-active" id="tab-cli" data-mode="cli" role="tab" aria-selected="true" aria-controls="panel-cli" tabindex="0">CLI (headless)</button>
+        <button type="button" class="di-mode-tab" id="tab-tui" data-mode="tui" role="tab" aria-selected="false" aria-controls="panel-tui" tabindex="-1">TUI (curses)</button>
+        <button type="button" class="di-mode-tab" id="tab-gtk" data-mode="gtk" role="tab" aria-selected="false" aria-controls="panel-gtk" tabindex="-1">GTK 3 (GUI)</button>
+        <button type="button" class="di-mode-tab" id="tab-appimage" data-mode="appimage" role="tab" aria-selected="false" aria-controls="panel-appimage" tabindex="-1">AppImage (portable)</button>
       </div>
 
-      <div class="di-mode-panel is-active" data-panel="cli">
+      <div class="di-mode-panel is-active" id="panel-cli" data-panel="cli" role="tabpanel" aria-labelledby="tab-cli">
         <div class="terminal terminal-xl" aria-label="Terminal TTY dinstall CLI">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">tty1 · dinstall 2.1.3 · cli headless</span>
@@ -556,7 +557,7 @@
         </div>
       </div>
 
-      <div class="di-mode-panel" data-panel="tui">
+      <div class="di-mode-panel" id="panel-tui" data-panel="tui" role="tabpanel" aria-labelledby="tab-tui" hidden>
         <div class="terminal terminal-xl" aria-label="Podgląd dinstall TUI">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">tty2 · dinstall --tui · curses</span>
@@ -570,7 +571,7 @@
         </div>
       </div>
 
-      <div class="di-mode-panel" data-panel="gtk">
+      <div class="di-mode-panel" id="panel-gtk" data-panel="gtk" role="tabpanel" aria-labelledby="tab-gtk" hidden>
         <div class="terminal terminal-xl" aria-label="Podgląd dinstall GTK 3">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">wayland/x11 · dinstall --gui · GTK 3 + pkexec</span>
@@ -584,7 +585,7 @@
         </div>
       </div>
 
-      <div class="di-mode-panel" data-panel="appimage">
+      <div class="di-mode-panel" id="panel-appimage" data-panel="appimage" role="tabpanel" aria-labelledby="tab-appimage" hidden>
         <div class="terminal terminal-xl" aria-label="Podgląd dinstall AppImage">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">portable · dinstall-x86_64.AppImage</span>
@@ -753,11 +754,18 @@ dinstall --uninstall</code></pre>
   <span id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   <script>
     const themeToggle = document.getElementById("theme-toggle");
-    themeToggle.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("dinstall-theme", next); } catch (_) {}
-    });
+    if (themeToggle) {
+      const syncThemeBtn = () => {
+        themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "light"));
+      };
+      syncThemeBtn();
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        syncThemeBtn();
+        try { localStorage.setItem("dinstall-theme", next); } catch (_) {}
+      });
+    }
 
     const copyStatus = document.getElementById("copy-status");
     let copyAnnounceTimer = null;
@@ -800,13 +808,53 @@ dinstall --uninstall</code></pre>
     const tmuxEcoBtn = document.getElementById("tmuxEcoBtn");
     const tmuxEcoMenu = document.getElementById("tmuxEcoMenu");
     if (tmuxEcoBtn && tmuxEcoMenu) {
+      const closeEcoMenu = (returnFocus = false) => {
+        if (!tmuxEcoMenu.classList.contains("open")) return;
+        tmuxEcoMenu.classList.remove("open");
+        tmuxEcoBtn.setAttribute("aria-expanded", "false");
+        if (returnFocus) tmuxEcoBtn.focus();
+      };
       tmuxEcoBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         const open = tmuxEcoMenu.classList.toggle("open");
         tmuxEcoBtn.setAttribute("aria-expanded", String(open));
       });
-      document.addEventListener("click", () => tmuxEcoMenu.classList.remove("open"));
+      document.addEventListener("click", () => closeEcoMenu(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeEcoMenu(true);
+      });
     }
+    const modeTabs = Array.from(document.querySelectorAll(".di-mode-tab"));
+    const modePanels = Array.from(document.querySelectorAll(".di-mode-panel"));
+    const activateModeTab = (tab, moveFocus = false) => {
+      const mode = tab.dataset.mode;
+      modeTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+        t.tabIndex = active ? 0 : -1;
+      });
+      modePanels.forEach((p) => {
+        const active = p.dataset.panel === mode;
+        p.classList.toggle("is-active", active);
+        p.hidden = !active;
+      });
+      if (moveFocus) tab.focus();
+    };
+    modeTabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateModeTab(tab, false));
+      tab.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = (idx + 1) % modeTabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + modeTabs.length) % modeTabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = modeTabs.length - 1;
+        if (next !== null) {
+          e.preventDefault();
+          activateModeTab(modeTabs[next], true);
+        }
+      });
+    });
 
     document.querySelectorAll(".tmux-win").forEach((win) => {
       win.addEventListener("click", () => {
