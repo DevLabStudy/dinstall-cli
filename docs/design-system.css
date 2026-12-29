@@ -349,3 +349,100 @@ h1, h2, h3, h4, h5, h6, .heading {
     scroll-behavior: auto !important;
   }
 }
+
+/* Code block auto-copy button */
+.ds-pre-wrap {
+  position: relative;
+}
+.ds-code-copy {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 2;
+  transition: border-color var(--transition), color var(--transition), background-color var(--transition);
+}
+.ds-code-copy:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ds-code-copy.is-copied {
+  border-color: var(--status-ok);
+  color: var(--status-ok);
+}
+
+/* Print / Save to PDF Styles */
+@media print {
+  .rail,
+  .mobile-bar,
+  .rail-backdrop,
+  .topbar,
+  .tmux-bar,
+  .os-dock-wrap,
+  .wa,
+  .wa-panel,
+  .cookie,
+  .cmdk-trigger,
+  .cmdk-overlay,
+  .theme-button,
+  .ds-code-copy,
+  .copy-btn,
+  .no-print {
+    display: none !important;
+  }
+
+  .workspace-shell {
+    margin-left: 0 !important;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 11pt !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .card,
+  .ds-card,
+  .bento-card,
+  .op-panel,
+  .ds-terminal,
+  pre,
+  table,
+  .data-table,
+  .table-wrap {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1, h2, h3, h4, strong, th {
+    color: #0f172a !important;
+  }
+
+  p, td, li, .muted {
+    color: #334155 !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+}

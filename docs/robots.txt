@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dinstall.devlabstudy.ovh/sitemap.xml
