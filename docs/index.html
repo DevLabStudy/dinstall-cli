@@ -172,6 +172,9 @@
     }
     .tmux-win:hover { color: var(--text); background: var(--surface-2); }
     .tmux-win.is-active { color: var(--accent); border-color: var(--line-strong); background: var(--surface-2); }
+    @media (max-width: 680px) {
+      .tmux-wins { display: none; }
+    }
 
     /* Man-page Open Hero & Interactive Mode Tabs */
     .di-man-hero {
