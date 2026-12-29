@@ -32,15 +32,17 @@
   </script>
   <style>
     :root {
-      --bg: #0C0F14;
-      --surface: #12161E;
+      --bg: #0A0B0E;
+      --surface: #111318;
       --surface-2: #181D27;
       --surface-code: #090C10;
-      --text: #E6EAEF;
-      --muted: #8E98A8;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
       --line: rgba(255, 255, 255, 0.08);
       --line-strong: rgba(255, 255, 255, 0.16);
-      --accent: #3898B8;
+      --accent: #F59E0B;
+      --accent-hover: #FBBF24;
+      --accent-soft: rgba(245, 158, 11, 0.14);
       --accent-strong: #3AA675;
       --accent-ink: #081318;
       --amber: #C78D32;
@@ -55,18 +57,20 @@
     }
 
     html[data-theme="light"] {
-      --bg: #F5F6F8;
+      --bg: #F8FAFC;
       --surface: #FFFFFF;
       --surface-2: #ECEFF4;
       --surface-code: #11151C;
-      --text: #14181F;
-      --muted: #525C6B;
+      --text: #0F172A;
+      --muted: #475569;
       --line: rgba(0, 0, 0, 0.09);
       --line-strong: rgba(0, 0, 0, 0.18);
-      --accent: #0E6D8C;
-      --accent-strong: #167D50;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --accent-strong: #126B44;
       --accent-ink: #FFFFFF;
-      --amber: #A86812;
+      --amber: #8E560D;
       --shadow: none;
     }
 
@@ -90,12 +94,13 @@
     .container { width: min(calc(100% - 36px), var(--max)); margin-inline: auto; }
     .muted { color: var(--muted); }
 
-    /* tmux-style Top Bar (38px) */
+    /* tmux-style Top Bar (44px) */
     .tmux-bar {
       position: sticky;
       top: 0;
       z-index: 40;
-      height: 38px;
+      min-height: 44px;
+      height: 44px;
       background: var(--surface);
       border-bottom: 1px solid var(--line-strong);
       font-family: "JetBrains Mono", monospace;
