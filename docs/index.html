@@ -44,6 +44,10 @@
       --accent-strong: #3AA675;
       --accent-ink: #081318;
       --amber: #C78D32;
+      /* Kolory tekstu na ciemnych powierzchniach terminala — stale w obu motywach (WCAG AA) */
+      --code-accent: #53B0CE;
+      --code-ok: #4ADE80;
+      --code-warn: #FBBF24;
       --radius: 6px;
       --radius-lg: 6px;
       --shadow: none;
@@ -67,6 +71,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 56px; }
     body {
       margin: 0;
@@ -324,7 +329,7 @@
     .terminal-dot:nth-child(3) { background: var(--accent); }
     .terminal-label { margin-left: auto; color: #8aab98; font: .68rem "JetBrains Mono", monospace; }
     .terminal pre { overflow-x: auto; margin: 0; padding: 24px; font-size: .82rem; line-height: 1.8; }
-    .prompt { color: var(--accent); }
+    .prompt { color: var(--code-accent); }
     .output { color: #91b5a1; }
 
     .stats {
@@ -436,9 +441,9 @@
     .term-body { padding: clamp(16px, 3vw, 30px); font: .95rem/1.7 "JetBrains Mono", "Cascadia Code", Consolas, monospace; }
     .term-body .output { margin: 2px 0 18px 22px; overflow-x: auto; white-space: nowrap; }
     .term-cmd { display: flex; align-items: center; gap: 10px; width: 100%; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #d7fbe5; font: inherit; text-align: left; cursor: pointer; }
-    .term-cmd:hover, .term-cmd:focus-visible { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: rgba(255,255,255,.04); }
+    .term-cmd:hover, .term-cmd:focus-visible { border-color: color-mix(in srgb, var(--code-accent) 45%, transparent); background: rgba(255,255,255,.04); }
     .term-copy { margin-left: auto; padding: 2px 8px; border: 1px solid rgba(255,255,255,.15); border-radius: 2px; color: #8aab98; font-size: .66rem; text-transform: uppercase; }
-    .term-cmd.done .term-copy { color: var(--accent); border-color: var(--accent); }
+    .term-cmd.done .term-copy { color: var(--code-ok); border-color: var(--code-ok); }
     .mode-blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .mode-block { min-width: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
     .mode-block header { display: flex; align-items: center; gap: 12px; }
@@ -448,9 +453,9 @@
     .pkg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 4px; }
     .copy-line, .sha { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 8px 8px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface-code); color: #d7fbe5; }
     .copy-line code, .sha code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: .8rem; }
-    .sha > span { color: var(--amber); font: 700 .62rem "JetBrains Mono", monospace; }
+    .sha > span { color: var(--code-warn); font: 700 .62rem "JetBrains Mono", monospace; }
     .copy-btn { flex: none; min-height: 30px; padding: 4px 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; background: rgba(255,255,255,.06); color: inherit; font-size: .74rem; font-weight: 650; cursor: pointer; }
-    .copy-btn:hover { border-color: var(--accent); }
+    .copy-btn:hover { border-color: var(--code-accent); }
     .mode-block .actions { margin-top: auto; padding-top: 4px; }
     .verify-bar { display: grid; grid-template-columns: 1fr minmax(0, 1.2fr) auto; gap: 16px; align-items: center; margin-top: 14px; padding: 16px 18px; border: 1px dashed color-mix(in srgb, var(--amber) 45%, var(--line)); border-radius: var(--radius); background: var(--surface); font-size: .9rem; }
     @media (max-width: 980px) { .hero-top, .verify-bar { grid-template-columns: 1fr; } .mode-blocks { grid-template-columns: 1fr; } }
@@ -473,7 +478,7 @@
     .mode-block h3 { letter-spacing: -.03em; }
     .mode-tag { background: color-mix(in srgb, var(--accent) 12%, transparent); }
     
-    .sha { border-style: dashed; border-color: color-mix(in srgb, var(--amber) 35%, var(--line)); }
+    .sha { border-style: dashed; border-color: color-mix(in srgb, var(--code-warn) 35%, transparent); }
     @media (hover: hover) { .mode-block:hover { border-color: var(--line-strong); } }
       .mode-blocks, .bundle-grid, .modes { align-items: stretch; } .mode-block, .bundle-card, .mode-card { height: 100%; display: flex; flex-direction: column; } .mode-block .actions { margin-top: auto; }
   </style>
@@ -522,8 +527,8 @@
       </div>
 
       <div class="copy-line" style="background:var(--surface-code);border:1px solid var(--line-strong);border-radius:4px">
-        <code><span class="prompt">$</span> curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; bash install.sh</code>
-        <button class="copy-btn" type="button" data-text="curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh && bash install.sh">Kopiuj</button>
+        <code><span class="prompt">$</span> curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh &amp;&amp; less install.sh &amp;&amp; bash install.sh</code>
+        <button class="copy-btn" type="button" data-text="curl -fsSLo install.sh https://dinstall.devlabstudy.ovh/install.sh && less install.sh && bash install.sh">Kopiuj</button>
       </div>
 
       <div class="di-mode-tabs" role="tablist" aria-label="Podgląd trybu dinstall">
@@ -537,7 +542,7 @@
         <div class="terminal terminal-xl" aria-label="Terminal TTY dinstall CLI">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">tty1 · dinstall 2.1.3 · cli headless</span>
-            <span class="terminal-label" style="color:var(--accent-strong)">exit 0 · UTF-8</span>
+            <span class="terminal-label" style="color:var(--code-ok)">exit 0 · UTF-8</span>
           </div>
           <div class="term-body">
             <button class="term-cmd" type="button" data-text="dinstall detect"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">detect</span> <span class="term-copy">kopiuj</span></button>
@@ -545,7 +550,7 @@
             <button class="term-cmd" type="button" data-text="dinstall search dns"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">search</span> <span class="tok-arg">dns</span><span class="term-copy">kopiuj</span></button>
             <div class="output">bind9       nie      DNS server<br>dnsutils    nie      Clients provided with BIND</div>
             <button class="term-cmd" type="button" data-text="dinstall install curl git"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">install</span> <span class="tok-arg">curl</span> <span class="tok-arg">git</span><span class="term-copy">kopiuj</span></button>
-            <div class="output">[1/2] curl — already installed<br>[2/2] git — installed<br>Raport: 1 installed, 0 errors</div>
+            <div class="output">[1/2] curl — already installed<br>[2/2] git — installed<br><br>Raport instalacji:<br>&nbsp;&nbsp;Zainstalowane: git<br>&nbsp;&nbsp;Pominięte:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;curl<br>&nbsp;&nbsp;Błędy:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;brak</div>
           </div>
           <div class="term-status" role="status"><span>apt</span><span>Debian 12</span><span>python 3.9+</span><span class="term-status-right">NO DISPLAY REQUIRED</span></div>
         </div>
@@ -555,7 +560,7 @@
         <div class="terminal terminal-xl" aria-label="Podgląd dinstall TUI">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">tty2 · dinstall --tui · curses</span>
-            <span class="terminal-label" style="color:var(--accent)">SPACE: zaznacz · ENTER: instaluj</span>
+            <span class="terminal-label" style="color:var(--code-accent)">SPACE: zaznacz · ENTER: instaluj</span>
           </div>
           <div class="term-body">
             <button class="term-cmd" type="button" data-text="dinstall --tui"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">--tui</span> <span class="term-copy">kopiuj</span></button>
@@ -569,7 +574,7 @@
         <div class="terminal terminal-xl" aria-label="Podgląd dinstall GTK 3">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">wayland/x11 · dinstall --gui · GTK 3 + pkexec</span>
-            <span class="terminal-label" style="color:var(--accent)">15 aplikacji · 5 kategorii</span>
+            <span class="terminal-label" style="color:var(--code-accent)">15 aplikacji · 5 kategorii</span>
           </div>
           <div class="term-body">
             <button class="term-cmd" type="button" data-text="dinstall --gui"><span class="prompt">$</span> <span class="tok-cmd">dinstall</span> <span class="tok-sub">--gui</span> <span class="term-copy">kopiuj</span></button>
@@ -583,7 +588,7 @@
         <div class="terminal terminal-xl" aria-label="Podgląd dinstall AppImage">
           <div class="terminal-bar" style="justify-content:space-between">
             <span class="terminal-label">portable · dinstall-x86_64.AppImage</span>
-            <span class="terminal-label" style="color:var(--accent-strong)">SHA256 verified</span>
+            <span class="terminal-label" style="color:var(--code-ok)">SHA256 verified</span>
           </div>
           <div class="term-body">
             <button class="term-cmd" type="button" data-text="chmod +x dinstall-x86_64.AppImage && ./dinstall-x86_64.AppImage"><span class="prompt">$</span> <span class="tok-cmd">chmod +x</span> dinstall-x86_64.AppImage &amp;&amp; <span class="tok-sub">./dinstall-x86_64.AppImage</span> <span class="term-copy">kopiuj</span></button>
@@ -620,10 +625,10 @@
           <header><span class="mode-tag">CURSES</span><h3>TUI</h3></header>
           <p>Lista zestawów, wyszukiwarka, zaznaczanie spacją i instalacja Enterem. Nawigacja strzałkami lub j/k.</p>
           <div class="copy-line"><code><span class="tok-cmd">dinstall</span> <span class="tok-flag">--tui</span></code><button class="copy-btn" type="button" data-text="dinstall --tui">Kopiuj</button></div>
-          <div class="pkg"><span class="package-name">dinstall-2.1.3-1.fc45.noarch.rpm</span><span class="muted">Fedora · dystrybucje RPM</span></div>
+          <div class="pkg"><span class="package-name">dinstall-2.1.3-1.fc*.noarch.rpm</span><span class="muted">Fedora · sufiks fc zależy od wersji Fedory</span></div>
           <div class="copy-line"><code>sudo dnf install ./dinstall-2.1.3-*.noarch.rpm</code><button class="copy-btn" type="button" data-text="sudo dnf install ./dinstall-2.1.3-*.noarch.rpm">Kopiuj</button></div>
           <div class="sha"><span>SHA256</span><code>sha256sum -c SHA256SUMS.txt --ignore-missing</code><button class="copy-btn" type="button" data-text="sha256sum -c SHA256SUMS.txt --ignore-missing">Kopiuj</button></div>
-          <div class="actions"><a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/tag/v2.1.3">Otwórz RPM v2.1.3 ↗</a></div>
+          <div class="actions"><a class="button primary" href="https://github.com/DevLabStudy/dinstall-cli/releases/latest">Otwórz wydanie z RPM ↗</a></div>
         </article>
         <article class="mode-block">
           <header><span class="mode-tag">HEADLESS</span><h3>CLI</h3></header>
@@ -683,9 +688,9 @@ dinstall --uninstall</code></pre>
         <p class="section-copy">Pakiety są mapowane osobno na Debian/Ubuntu, Fedora/RHEL, Arch, openSUSE i mapę <code>default</code>. GUI korzysta dodatkowo z katalogu 15 aplikacji.</p>
       </div>
       <div class="bundle-grid">
-        <article class="card bundle-card"><h3>DHCP stack</h3><p>Kea, klient DHCP, iproute2 i net-tools.</p><code>kea-dhcp4-server · isc-dhcp-client · iproute2</code></article>
+        <article class="card bundle-card"><h3>DHCP stack</h3><p>Kea, klient DHCP, iproute2 i net-tools.</p><code>kea-dhcp4-server · isc-dhcp-client · iproute2 · net-tools</code></article>
         <article class="card bundle-card"><h3>DNS server</h3><p>BIND i narzędzia zapytań DNS.</p><code>bind9 + dnsutils / bind + bind-utils</code></article>
-        <article class="card bundle-card"><h3>Network diagnostics</h3><p>Przechwytywanie ruchu, routing, MTR, Nmap i Ethtool.</p><code>tcpdump · traceroute · mtr · nmap · ethtool</code></article>
+        <article class="card bundle-card"><h3>Network diagnostics</h3><p>Przechwytywanie ruchu, routing, MTR (<code>mtr-tiny</code> na Debianie/Ubuntu), Nmap i Ethtool.</p><code>tcpdump · traceroute · mtr-tiny / mtr · nmap · ethtool</code></article>
         <article class="card bundle-card"><h3>Web server</h3><p>Nginx, curl i klient certyfikatów TLS.</p><code>nginx · curl · certbot</code></article>
         <article class="card bundle-card"><h3>System monitoring</h3><p>Monitor procesów, ruchu sieciowego i I/O dysku.</p><code>htop · vnstat · iotop</code></article>
         <article class="card bundle-card"><h3>Katalog GUI</h3><p>Git, build tools, Python/pip, BIND, Nginx, Nmap, tcpdump, curl, Firefox, VLC, FFmpeg, GIMP, htop i Timeshift.</p><code>5 kategorii · 15 kart</code></article>
@@ -725,8 +730,8 @@ dinstall --uninstall</code></pre>
         <details><summary>GUI nie uruchamia się przez SSH / bez DISPLAY</summary><p><code>--gui</code> i <code>--install-wizard</code> wymagają DISPLAY lub WAYLAND_DISPLAY. Na serwerze użyj <code>dinstall --cli</code> albo bezpośredniego polecenia, np. <code>dinstall install curl git</code>.</p></details>
         <details><summary>Nie wykryto menedżera pakietów</summary><p>Dinstall sprawdza, czy executable managera jest w PATH. Uruchom <code>command -v apt dnf yum pacman zypper</code> i wybierz wspierany system. Nieznana dystrybucja nie oznacza automatycznie obsługi innych family managerów.</p></details>
         <details><summary>Czym różni się instalacja źródłowa od AppImage?</summary><p>Wersja ze źródeł nie przeprowadza samoaktualizacji AppImage/DEB — wykonaj <code>git pull</code>. Pakiet DEB i AppImage mogą korzystać z <code>--check-update</code> oraz <code>--update</code>.</p></details>
-        <details><summary>Jak zweryfikować pobrane pliki?</summary><p>Pobierz <code>SHA256SUMS.txt</code> do katalogu z assetami i uruchom <code>sha256sum -c SHA256SUMS.txt</code>.</p></details>
-        <details><summary>Czy instalacja RPM działa jak paczka DEB?</summary><p>Nie. RPM jest zarządzany przez bazę RPM/DNF. Samoaktualizacja wybiera ścieżkę aktualizacji właściwą dla tego typu instalacji.</p></details>
+        <details><summary>Jak zweryfikować pobrane pliki?</summary><p>Pobierz <code>SHA256SUMS.txt</code> do katalogu z pobranymi plikami i uruchom <code>sha256sum -c SHA256SUMS.txt --ignore-missing</code>. Flaga <code>--ignore-missing</code> sprawdza tylko te pliki, które faktycznie pobrano.</p></details>
+        <details><summary>Czy instalacja RPM działa jak paczka DEB?</summary><p>Nie. RPM jest zarządzany przez bazę RPM/DNF. <code>dinstall --update</code> nie obsługuje instalacji RPM — zaktualizuj pakiet przez <code>sudo dnf upgrade dinstall</code> albo instalując nowy plik RPM.</p></details>
       </div>
     </section>
   </main>
@@ -745,6 +750,7 @@ dinstall --uninstall</code></pre>
     </div>
   </footer>
 
+  <span id="copy-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
   <script>
     const themeToggle = document.getElementById("theme-toggle");
     themeToggle.addEventListener("click", () => {
@@ -753,19 +759,42 @@ dinstall --uninstall</code></pre>
       try { localStorage.setItem("dinstall-theme", next); } catch (_) {}
     });
 
+    const copyStatus = document.getElementById("copy-status");
+    let copyAnnounceTimer = null;
+    const announceCopy = (message) => {
+      if (!copyStatus) return;
+      clearTimeout(copyAnnounceTimer);
+      copyStatus.textContent = "";
+      copyAnnounceTimer = setTimeout(() => { copyStatus.textContent = message; }, 40);
+    };
     document.querySelectorAll("[data-text]").forEach((button) => {
+      const isTerm = button.classList.contains("term-cmd");
+      const label = isTerm ? button.querySelector(".term-copy") : button;
+      if (!label) return;
+      button.dataset.defaultLabel = label.textContent;
       button.addEventListener("click", async () => {
-        const isTerm = button.classList.contains("term-cmd");
-        const label = isTerm ? button.querySelector(".term-copy") : button;
-        const old = label.textContent;
+        const seq = (button._copySeq = (button._copySeq || 0) + 1);
+        if (button._copyTimer) {
+          clearTimeout(button._copyTimer);
+          button._copyTimer = null;
+        }
+        button.classList.remove("done");
+        let ok = false;
         try {
           await navigator.clipboard.writeText(button.dataset.text);
-          label.textContent = "Copied!";
-          if (isTerm) button.classList.add("done");
+          ok = true;
         } catch (_) {
-          label.textContent = "Zaznacz i skopiuj ręcznie";
+          ok = false;
         }
-        setTimeout(() => { label.textContent = old; button.classList.remove("done"); }, 1400);
+        if (seq !== button._copySeq) return;
+        label.textContent = ok ? "Skopiowano!" : "Zaznacz i skopiuj ręcznie";
+        if (ok && isTerm) button.classList.add("done");
+        announceCopy(ok ? "Skopiowano do schowka." : "Nie udało się skopiować. Zaznacz i skopiuj ręcznie.");
+        button._copyTimer = setTimeout(() => {
+          label.textContent = button.dataset.defaultLabel;
+          button.classList.remove("done");
+          button._copyTimer = null;
+        }, 1400);
       });
     });
     const tmuxEcoBtn = document.getElementById("tmuxEcoBtn");

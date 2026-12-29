@@ -262,6 +262,10 @@ def perform_update(
         if not verify_sha256(new_path, checksums_text, asset_name):
             raise RuntimeError("Weryfikacja sumy kontrolnej SHA256 nie powiodła się.")
         if mode == "deb":
+            # apt-get uruchamia sandbox _apt, który musi móc wejść do katalogu tymczasowego
+            # (TemporaryDirectory tworzy go z prawami 0700) i odczytać plik .deb.
+            os.chmod(workdir, 0o755)
+            os.chmod(new_path, 0o644)
             priv = "pkexec" if use_pkexec else "sudo"
             cmd = ([] if os.geteuid() == 0 else [priv]) + ["apt-get", "install", "-y", str(new_path)]
             res = subprocess.run(cmd, check=False)
